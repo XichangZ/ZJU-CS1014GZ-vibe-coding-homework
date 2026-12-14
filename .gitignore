@@ -1,0 +1,57 @@
+# =============================================================================
+# MazeLab Studio (.gitignore)
+# =============================================================================
+
+# C / MinGW-W64 编译产物（含 code/maze_studio.exe，保留源码与脚本）
+*.exe
+*.o
+*.obj
+*.out
+*.pdb
+*.ilk
+*.dll
+*.a
+*.lib
+*.so
+*.dylib
+
+# Python 字节码缓存与虚拟环境
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# MazeLab 运行时临时交换文件（C 引擎调用 Python RL 时产生的临时文件）
+# 注：保留 datas/*.json、datas/experiment_tables.md 等实验汇总数据文件
+datas/runtime/
+
+# 作业提交打包产物（由 pack_submission.ps1 生成）
+dist_submission/
+*_迷宫实验.zip
+*.zip
+
+# 日志与临时备份文件
+*.log
+*.tmp
+*.bak
+
+# Windows / macOS 系统杂项
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+._*
+
+# 编辑器与 IDE 配置
+.vscode/
+.idea/
+.vs/
+*.swp
+*.swo
+*~

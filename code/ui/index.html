@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MazeLab Studio · 迷宫生成与多策略智能寻路实验平台</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- 背景环境光晕 -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- 顶部全局导航栏 -->
+  <header class="topbar">
+    <div class="brand" id="brandHomeBtn" title="返回总控大厅">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <path d="M3 9h12v6H9v6" />
+          <path d="M15 3v6" />
+          <circle cx="6.5" cy="6" r="1.2" fill="currentColor" />
+          <circle cx="17.5" cy="17.5" r="1.2" fill="currentColor" />
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">MazeLab Studio</span>
+        <span class="brand-sub">C 核心算法引擎 × Python 强化学习实验平台</span>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="主界面导航">
+      <button class="nav-pill active" data-view="hub">
+        <span class="nav-icon">⌂</span> 总控大厅
+      </button>
+      <button class="nav-pill" data-view="arena">
+        <span class="nav-icon">◈</span> 算法探路展厅
+      </button>
+      <button class="nav-pill" data-view="experiments">
+        <span class="nav-icon">⚗</span> 实验控制台
+      </button>
+      <button class="nav-pill" data-view="report">
+        <span class="nav-icon">▤</span> 总实验报告展示
+      </button>
+    </nav>
+
+    <div class="topbar-actions">
+      <div class="readiness-pill" id="globalReadinessBadge" title="已实现算法模块进度">
+        <span class="dot"></span>
+        <span id="readinessText">引擎连接中...</span>
+      </div>
+      <button class="icon-btn" id="btnSyncStatus" title="刷新 C/Python 模块状态">↻</button>
+      <button class="icon-btn" id="btnThemeToggle" title="切换暗夜极光 / 学术浅色主题">☀</button>
+    </div>
+  </header>
+
+  <!-- 全局轻提示 Toast -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <main class="viewport">
+    <!-- =====================================================================
+         视图 1：总控大厅 (Overview Hub —— 串联全部探路展示与总报告的总界面)
+         ===================================================================== -->
+    <section id="view-hub" class="view-section active">
+      <div class="hero-card">
+        <div class="hero-content">
+          <div class="hero-eyebrow">ZJU PROGRAMMING &amp; ALGORITHMS PROJECT · 混合架构实验平台</div>
+          <h1 class="hero-title">迷宫生成与多策略智能寻路总控界面</h1>
+          <p class="hero-desc">
+            底层迷宫生成与经典搜索（随机回溯、随机化 Prim、BFS、DFS、A*、Greedy）由 <strong>C11 高性能核心引擎</strong> 驱动；
+            智能强化学习寻路（Q-Learning / SARSA）通过 <strong>Python RL 实验接口</strong> 无缝桥接。
+            点击下方任意功能卡片，即可一键进入对应算法的单步/动画探路演示或查阅完整实验报告。
+          </p>
+          <div class="hero-cta-row">
+            <button class="btn btn-primary btn-lg" data-jump-algo="bfs">
+              ▶ 立即进入探路展示舞台
+            </button>
+            <button class="btn btn-glass btn-lg" data-switch-view="report">
+              ▤ 打开总实验报告展示入口
+            </button>
+            <button class="btn btn-glass btn-lg" data-switch-view="experiments">
+              ⚗ 运行自动化对比实验
+            </button>
+          </div>
+        </div>
+        <div class="hero-stats-box">
+          <div class="mini-stat-grid">
+            <div class="mini-stat">
+              <span class="mini-label">当前加载地图</span>
+              <span class="mini-val" id="hubActiveMapName">题面有环示例图 (5x7)</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-label">字符网格 / 逻辑房间</span>
+              <span class="mini-val" id="hubActiveMapSize">5 × 7</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-label">C 核心算法槽位</span>
+              <span class="mini-val" id="hubCReadyCount">0 / 7 已实现</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-label">Python RL 接口</span>
+              <span class="mini-val" id="hubRLReadyState">待补充</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 算法探路分入口矩阵 -->
+      <div class="section-header">
+        <div>
+          <h2>🧭 算法探路展示分入口</h2>
+          <p>点击任一算法卡片上的按钮，直接进入该算法的交互式探路展厅（支持开始、暂停、精确单步、重置与速度调节）</p>
+        </div>
+      </div>
+
+      <div class="hub-grid">
+        <!-- BFS 卡片 -->
+        <article class="portal-card" data-card-algo="bfs">
+          <div class="portal-top">
+            <span class="lang-tag tag-c">C 语言 · 基础必做</span>
+            <span class="status-badge" id="badge-sol-bfs">检测中</span>
+          </div>
+          <h3>BFS 广度优先搜索探路</h3>
+          <p>使用先进先出队列按层推进，严格按“上、右、下、左”考察四邻接格，在等权迷宫中保证返回最短路径。</p>
+          <div class="portal-meta">
+            <span>数据结构：循环队列</span>
+            <span>最优性：保证最短路</span>
+          </div>
+          <button class="btn btn-portal" data-jump-algo="bfs">进入 BFS 探路展示 →</button>
+        </article>
+
+        <!-- DFS 卡片 -->
+        <article class="portal-card" data-card-algo="dfs">
+          <div class="portal-top">
+            <span class="lang-tag tag-c">C 语言 · 基础必做</span>
+            <span class="status-badge" id="badge-sol-dfs">检测中</span>
+          </div>
+          <h3>DFS 深度优先搜索探路</h3>
+          <p>使用保存 <code>(r, c, next_dir)</code> 的显式栈精确模拟递归回溯，直观展示深度优先探索、死胡同回退与有环绕行现象。</p>
+          <div class="portal-meta">
+            <span>数据结构：显式帧栈</span>
+            <span>特点：单路深入与回退</span>
+          </div>
+          <button class="btn btn-portal" data-jump-algo="dfs">进入 DFS 探路展示 →</button>
+        </article>
+
+        <!-- A* 卡片 -->
+        <article class="portal-card" data-card-algo="astar">
+          <div class="portal-top">
+            <span class="lang-tag tag-c-ext">C 语言 · 进阶拓展</span>
+            <span class="status-badge" id="badge-sol-astar">检测中</span>
+          </div>
+          <h3>A* 启发式搜索探路</h3>
+          <p>综合已走步数代价 <code>g(n)</code> 与曼哈顿启发估计 <code>h(n)</code> 构造最小二叉堆，兼顾最短路径保证与更少的节点扩展量。</p>
+          <div class="portal-meta">
+            <span>评估函数：f(n) = g(n) + h(n)</span>
+            <span>最优性：可采纳启发最短</span>
+          </div>
+          <button class="btn btn-portal" data-jump-algo="astar">进入 A* 探路展示 →</button>
+        </article>
+
+        <!-- Greedy 卡片 -->
+        <article class="portal-card" data-card-algo="greedy">
+          <div class="portal-top">
+            <span class="lang-tag tag-c-ext">C 语言 · 进阶拓展</span>
+            <span class="status-badge" id="badge-sol-greedy">检测中</span>
+          </div>
+          <h3>Greedy 贪心最佳优先探路</h3>
+          <p>仅依据到终点 T 的曼哈顿距离 <code>h(n)</code> 贪心朝目标冲刺，用于对比观察“极低搜索扩展量”与“次优路径”之间的取舍。</p>
+          <div class="portal-meta">
+            <span>评估函数：f(n) = h(n)</span>
+            <span>特点：目标导向极速推进</span>
+          </div>
+          <button class="btn btn-portal" data-jump-algo="greedy">进入 Greedy 探路展示 →</button>
+        </article>
+
+        <!-- Python RL 卡片 -->
+        <article class="portal-card portal-card-rl" data-card-algo="rl">
+          <div class="portal-top">
+            <span class="lang-tag tag-py">Python 接口 · 强化学习</span>
+            <span class="status-badge" id="badge-sol-rl">检测中</span>
+          </div>
+          <h3>强化学习智能体寻路 (RL)</h3>
+          <p>支持 Tabular Q-Learning 与 SARSA 在线交互训练，实时绘制奖励/步数收敛曲线，并在迷宫上叠加 <strong>状态价值热力图</strong> 与 <strong>策略箭头场</strong>。</p>
+          <div class="portal-meta">
+            <span>接口：<code>code/rl/rl_agent.py</code></span>
+            <span>可视化：Q 表热力 + 单步推演</span>
+          </div>
+          <button class="btn btn-portal btn-portal-rl" data-jump-algo="rl">进入强化学习探路实验室 →</button>
+        </article>
+
+        <!-- 迷宫生成工坊卡片 -->
+        <article class="portal-card">
+          <div class="portal-top">
+            <span class="lang-tag tag-gen">C 语言 · 迷宫生成工坊</span>
+            <span class="status-badge" id="badge-gen-summary">检测中</span>
+          </div>
+          <h3>迷宫生成与拓扑体检工坊</h3>
+          <p>支持随机回溯、随机化 Prim（前沿边）及自定义种子生成 <code>2×2 ~ 50×50</code> 房间迷宫，自动核验连通无环树性质与逻辑死胡同数。</p>
+          <div class="portal-meta">
+            <span>支持：<code>.txt</code> 导入 / 保存 / 手绘编辑</span>
+            <span>检验：V / E / 死胡同统计</span>
+          </div>
+          <button class="btn btn-portal" data-jump-algo="bfs">打开迷宫生成与地图工坊 →</button>
+        </article>
+      </div>
+
+      <!-- 实验与总报告双大卡 -->
+      <div class="section-header" style="margin-top: 28px;">
+        <div>
+          <h2>📊 实验控制与总报告入口</h2>
+          <p>一键完成 12 张标准生成地图对比实验、强化学习多种子超参消融实验，并进入总实验报告展示中心</p>
+        </div>
+      </div>
+
+      <div class="hub-bottom-grid">
+        <div class="feature-banner">
+          <div class="fb-info">
+            <span class="lang-tag tag-exp">自动化实验控制器</span>
+            <h3>标准 12 图对比实验 &amp; 强化学习消融控制台</h3>
+            <p>严格遵循任务书第 4 章要求：自动用两种生成器在 <code>10×10</code>、<code>20×20</code> × 种子 <code>1, 2, 3</code> 生成并保存地图，在同一张地图上对比全部 C 求解器与 Python RL，并执行 α/γ/ε 多组消融实验。</p>
+          </div>
+          <button class="btn btn-glass" data-switch-view="experiments">进入实验控制台 →</button>
+        </div>
+
+        <div class="feature-banner feature-banner-accent">
+          <div class="fb-info">
+            <span class="lang-tag tag-rep">总实验报告展示入口</span>
+            <h3>交互式实验报告与数据图表中心</h3>
+            <p>一站式展示项目实验报告正文（<code>report/实验报告.md</code>）、生成策略死胡同/最短路对比图、搜索扩展量柱状图、强化学习收敛曲线以及材料完整性核对清单。</p>
+          </div>
+          <button class="btn btn-primary" data-switch-view="report">打开总实验报告展示 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         视图 2：算法探路展厅 (Interactive Pathfinding Arena)
+         ===================================================================== -->
+    <section id="view-arena" class="view-section">
+      <div class="arena-layout">
+        <!-- 左侧栏：迷宫生成、文件读写与拓扑体检 -->
+        <aside class="panel arena-left">
+          <div class="panel-block">
+            <div class="block-title-row">
+              <h3>🧱 迷宫生成设置 (C)</h3>
+              <span class="tiny-hint">2 ≤ R,C ≤ 50</span>
+            </div>
+
+            <label class="field-label">生成策略</label>
+            <select id="genAlgoSelect" class="input-ctrl">
+              <option value="backtracker">随机回溯 (Randomized Backtracker)</option>
+              <option value="prim">随机化 Prim (随机前沿边)</option>
+              <option value="custom_ext">拓展生成器 (Kruskal / 自选)</option>
+            </select>
+
+            <div class="form-row-3">
+              <div>
+                <label class="field-label">房间行 R</label>
+                <input type="number" id="genRowsInput" class="input-ctrl" min="2" max="50" value="12" />
+              </div>
+              <div>
+                <label class="field-label">房间列 C</label>
+                <input type="number" id="genColsInput" class="input-ctrl" min="2" max="50" value="12" />
+              </div>
+              <div>
+                <label class="field-label">随机种子</label>
+                <input type="number" id="genSeedInput" class="input-ctrl" min="0" max="999999" value="1" />
+              </div>
+            </div>
+
+            <div class="preset-chips">
+              <button class="chip" data-gen-preset="10,10,1">10×10 种子1</button>
+              <button class="chip" data-gen-preset="20,20,1">20×20 种子1</button>
+              <button class="chip" id="btnRandomSeed">🎲 随机种子</button>
+            </div>
+
+            <button class="btn btn-primary btn-block" id="btnGenerateMaze">⚡ 生成并显示迷宫</button>
+          </div>
+
+          <div class="panel-divider"></div>
+
+          <div class="panel-block">
+            <div class="block-title-row">
+              <h3>📂 地图加载与保存 (.txt)</h3>
+              <button class="link-btn" id="btnOpenEditorModal">手绘/粘贴文本</button>
+            </div>
+
+            <label class="field-label">仓库地图列表 (dataset/)</label>
+            <select id="mapFileSelect" class="input-ctrl"></select>
+            <button class="btn btn-glass btn-block" id="btnLoadSelectedMap" style="margin-top:8px;">
+              📥 加载选中地图
+            </button>
+
+            <div class="save-box">
+              <div class="form-row-2">
+                <div>
+                  <label class="field-label">保存文件名</label>
+                  <input type="text" id="saveFilenameInput" class="input-ctrl" value="saved_maze.txt" />
+                </div>
+                <div>
+                  <label class="field-label">目标目录</label>
+                  <select id="saveSubdirSelect" class="input-ctrl">
+                    <option value="manual">dataset/manual</option>
+                    <option value="generated">dataset/generated</option>
+                  </select>
+                </div>
+              </div>
+              <button class="btn btn-glass btn-block" id="btnSaveMaze" style="margin-top:8px;">
+                💾 保存当前迷宫文件
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-divider"></div>
+
+          <div class="panel-block">
+            <div class="block-title-row">
+              <h3>🔬 迷宫拓扑实时体检</h3>
+            </div>
+            <div class="kv-list" id="topoStatsList">
+              <div class="kv-row"><span>字符网格尺寸 (H×W)</span><strong id="topoHW">-</strong></div>
+              <div class="kv-row"><span>逻辑房间尺寸 (R×C)</span><strong id="topoRC">-</strong></div>
+              <div class="kv-row"><span>房间数 V / 通道边 E</span><strong id="topoVE">-</strong></div>
+              <div class="kv-row"><span>连通与无环树校验</span><strong id="topoTree">-</strong></div>
+              <div class="kv-row"><span>逻辑死胡同房间数</span><strong id="topoDeadEnds">-</strong></div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- 中间主舞台：算法切换栏 + 高清迷宫画布 + 图例 + 播放控制条 -->
+        <div class="arena-center">
+          <!-- 算法选择切换选项卡（切换时自动清除旧搜索状态） -->
+          <div class="algo-tabs-bar">
+            <div class="algo-tabs" id="arenaAlgoTabs">
+              <button class="algo-tab active" data-algo="bfs">
+                <span class="tab-dot c-dot"></span> BFS 广度优先 <small>C</small>
+              </button>
+              <button class="algo-tab" data-algo="dfs">
+                <span class="tab-dot c-dot"></span> DFS 深度优先 <small>C</small>
+              </button>
+              <button class="algo-tab" data-algo="astar">
+                <span class="tab-dot ext-dot"></span> A* 启发搜索 <small>C</small>
+              </button>
+              <button class="algo-tab" data-algo="greedy">
+                <span class="tab-dot ext-dot"></span> Greedy 贪心 <small>C</small>
+              </button>
+              <button class="algo-tab algo-tab-rl" data-algo="rl">
+                <span class="tab-dot rl-dot"></span> 强化学习 RL <small>Python</small>
+              </button>
+            </div>
+            <button class="btn btn-sm btn-glass" data-switch-view="hub" title="返回总控大厅">
+              ⌂ 返回总界面
+            </button>
+          </div>
+
+          <!-- 迷宫可视化主画布容器 -->
+          <div class="canvas-stage-card">
+            <div class="canvas-header-strip">
+              <div class="active-map-pill">
+                <span>地图：</span><strong id="arenaMapTitle">题面有环示例图 (5x7)</strong>
+              </div>
+              <div class="hover-coord-pill" id="canvasHoverInfo">
+                悬停格子查看坐标 (行, 列) 与 Q 值
+              </div>
+            </div>
+
+            <div class="canvas-wrap" id="canvasWrap">
+              <canvas id="mazeCanvas"></canvas>
+            </div>
+
+            <!-- 规范图例栏（任务书 2.1.1 明确要求） -->
+            <div class="legend-bar">
+              <span class="legend-item"><i class="lg-swatch lg-wall"></i> 墙 (#)</span>
+              <span class="legend-item"><i class="lg-swatch lg-road"></i> 道路 (.)</span>
+              <span class="legend-item"><i class="lg-swatch lg-start"></i> 起点 (S)</span>
+              <span class="legend-item"><i class="lg-swatch lg-target"></i> 终点 (T)</span>
+              <span class="legend-item"><i class="lg-swatch lg-frontier"></i> 候选前沿</span>
+              <span class="legend-item"><i class="lg-swatch lg-expanded"></i> 已扩展格</span>
+              <span class="legend-item"><i class="lg-swatch lg-active"></i> 当前单步格</span>
+              <span class="legend-item"><i class="lg-swatch lg-path"></i> 最终路径</span>
+            </div>
+          </div>
+
+          <!-- 搜索播放与单步控制坞（任务书 2.1.4：开始、暂停、单步、重置） -->
+          <div class="transport-dock">
+            <div class="transport-btns">
+              <button class="btn btn-primary" id="btnPlaySearch" title="开始或继续自动播放搜索过程">
+                ▶ 开始
+              </button>
+              <button class="btn btn-glass" id="btnPauseSearch" disabled title="暂停搜索播放">
+                ⏸ 暂停
+              </button>
+              <button class="btn btn-glass" id="btnStepSearch" title="单步执行：每次精确处理 1 个尚未处理的格子">
+                ⏭ 单步
+              </button>
+              <button class="btn btn-glass" id="btnInstantFinish" title="直接跳至搜索结束状态">
+                ⏩ 直达结果
+              </button>
+              <button class="btn btn-danger-ghost" id="btnResetSearch" title="保留当前迷宫，清除路径、访问记录和全部统计">
+                ⏮ 重置
+              </button>
+            </div>
+
+            <div class="transport-progress">
+              <div class="step-label-row">
+                <span id="stepProgressText">搜索进度：0 / 0 步</span>
+                <span id="speedValueText">25 步/秒</span>
+              </div>
+              <div class="slider-pair">
+                <input type="range" id="stepScrubber" class="range-ctrl" min="0" max="0" value="0" title="拖动回放任意单步状态" />
+                <div class="speed-box">
+                  <span>速度</span>
+                  <input type="range" id="speedSlider" class="range-ctrl speed-range" min="1" max="120" value="25" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧栏：核心统计指标、RL 专属训练台与同图多算法对比记录 -->
+        <aside class="panel arena-right">
+          <div class="panel-block">
+            <div class="block-title-row">
+              <h3>📊 搜索状态与核心统计</h3>
+              <span class="algo-pill-badge" id="statCurrentAlgoBadge">BFS (C)</span>
+            </div>
+
+            <div class="search-status-banner" id="searchStatusBanner">
+              点击“开始”或“单步”在此迷宫上运行寻路算法
+            </div>
+
+            <div class="kpi-cards-2x2">
+              <div class="kpi-box">
+                <span class="kpi-label">是否找到路径</span>
+                <strong class="kpi-val" id="kpiFound">未开始</strong>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">路径长度 (移动次数)</span>
+                <strong class="kpi-val" id="kpiPathLen">-</strong>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">已扩展格子数</span>
+                <strong class="kpi-val" id="kpiExpanded">0</strong>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">纯算法计算耗时</span>
+                <strong class="kpi-val" id="kpiElapsed">-</strong>
+              </div>
+            </div>
+
+            <div class="current-step-detail" id="currentStepDetail">
+              当前待命 · 单步模式每次仅处理 1 个未处理格子
+            </div>
+          </div>
+
+          <!-- Python 强化学习专属参数与收敛曲线面板（切换到 RL 时自动高亮展开） -->
+          <div class="panel-block rl-control-box" id="rlControlPanel" style="display:none;">
+            <div class="block-title-row">
+              <h3>🤖 Python 强化学习训练台</h3>
+              <span class="lang-tag tag-py">rl_agent.py</span>
+            </div>
+
+            <div class="form-row-2">
+              <div>
+                <label class="field-label">TD 算法模式</label>
+                <select id="rlModeSelect" class="input-ctrl">
+                  <option value="q_learning">Q-Learning (Off-Policy)</option>
+                  <option value="sarsa">SARSA (On-Policy)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">训练回合数</label>
+                <input type="number" id="rlEpisodesInput" class="input-ctrl" min="20" max="10000" value="500" />
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div>
+                <label class="field-label">学习率 α</label>
+                <input type="number" id="rlAlphaInput" class="input-ctrl" step="0.05" min="0.01" max="1.0" value="0.25" />
+              </div>
+              <div>
+                <label class="field-label">折扣 γ</label>
+                <input type="number" id="rlGammaInput" class="input-ctrl" step="0.01" min="0.5" max="0.999" value="0.96" />
+              </div>
+              <div>
+                <label class="field-label">随机种子</label>
+                <input type="number" id="rlSeedInput" class="input-ctrl" min="1" max="99999" value="42" />
+              </div>
+            </div>
+
+            <div class="rl-toggles">
+              <label class="check-row">
+                <input type="checkbox" id="chkShowHeatmap" checked />
+                <span>在迷宫上叠加状态价值 V(s) 热力图</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="chkShowArrows" checked />
+                <span>在迷宫上绘制贪心策略方向箭头 (↑→↓←)</span>
+              </label>
+            </div>
+
+            <button class="btn btn-portal-rl btn-block" id="btnTrainRL">
+              🚀 启动 RL 训练并推演路径
+            </button>
+
+            <div class="rl-mini-chart-wrap">
+              <div class="tiny-chart-header">
+                <span>训练奖励与回合步数收敛曲线</span>
+                <span id="rlConvBadge">尚未训练</span>
+              </div>
+              <canvas id="rlTrainingCanvas" width="320" height="135"></canvas>
+            </div>
+          </div>
+
+          <div class="panel-divider"></div>
+
+          <!-- 同图多算法即时对比表（切换迷宫时自动重置，方便本人核验同图 BFS vs DFS vs A* vs RL） -->
+          <div class="panel-block">
+            <div class="block-title-row">
+              <h3>⚖ 当前迷宫同图对比记录</h3>
+              <button class="link-btn" id="btnRunAllOnCurrent">一键同图跑全部</button>
+            </div>
+            <div class="table-scroll-mini">
+              <table class="mini-cmp-table">
+                <thead>
+                  <tr>
+                    <th>算法</th>
+                    <th>结果</th>
+                    <th>长度</th>
+                    <th>扩展格</th>
+                  </tr>
+                </thead>
+                <tbody id="sameMazeCompareBody">
+                  <tr><td colspan="4" class="empty-cell">在同一张迷宫上运行不同算法后自动记录对比</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         视图 3：自动化实验控制台 (Experiment Control Center)
+         ===================================================================== -->
+    <section id="view-experiments" class="view-section">
+      <div class="exp-header-card">
+        <div>
+          <span class="lang-tag tag-exp">EXPERIMENT CONTROLLER · 实验控制中心</span>
+          <h2>批量基准实验与强化学习超参消融控制台</h2>
+          <p>
+            自动执行任务书第 4 章规定的 <strong>12 张标准生成地图实验</strong>（随机回溯 vs 随机化 Prim × 10×10、20×20 × 种子 1,2,3）、
+            <strong>同图多求解器对比实验</strong>（BFS / DFS / A* / Greedy / RL）以及 <strong>Python 强化学习多种子超参消融实验</strong>（Q-Learning vs SARSA、学习率 α、折扣因子 γ 与 ε 退火调度）。
+          </p>
+        </div>
+        <div class="exp-btn-stack">
+          <button class="btn btn-primary btn-lg" id="btnRunAllExperiments">
+            🚀 一键运行全套实验 (C + Python RL)
+          </button>
+          <div class="exp-sub-btns">
+            <button class="btn btn-glass" id="btnRunCOnlyExp">仅运行 C 基准实验</button>
+            <button class="btn btn-glass" id="btnRunRLOnlyExp">仅运行 RL 消融实验</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="expStatusBanner" class="exp-status-strip">
+        提示：补充完 <code>##YOUR CODE HERE##</code> 后点击上方按钮，实验控制器将自动保存全部生成地图至 <code>dataset/generated/</code>，并将统计 JSON/CSV/Markdown 表格导出至 <code>datas/</code>。
+      </div>
+
+      <div class="exp-charts-grid">
+        <div class="panel chart-card">
+          <h3>📈 生成策略对比：逻辑死胡同数与最短距离 (12 张标准地图)</h3>
+          <canvas id="chartGenerators" width="580" height="250"></canvas>
+        </div>
+        <div class="panel chart-card">
+          <h3>📉 求解策略对比：平均扩展格子数与路径长度</h3>
+          <canvas id="chartSolvers" width="580" height="250"></canvas>
+        </div>
+      </div>
+
+      <div class="exp-charts-grid" style="margin-top: 18px;">
+        <div class="panel chart-card">
+          <h3>🤖 强化学习消融 A/B：Q-Learning vs SARSA &amp; 学习率 α 收敛曲线</h3>
+          <canvas id="chartRLAlpha" width="580" height="250"></canvas>
+        </div>
+        <div class="panel chart-card">
+          <h3>🎯 强化学习消融 C：折扣因子 γ 与 ε 退火策略收敛步数曲线</h3>
+          <canvas id="chartRLGamma" width="580" height="250"></canvas>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top: 18px; padding: 20px;">
+        <div class="block-title-row">
+          <h3>📋 12 张标准地图与特殊测试图实验明细表（点击“载入演示”可直接跳至探路舞台回放该图）</h3>
+          <button class="btn btn-sm btn-primary" data-switch-view="report">前往总实验报告展示 →</button>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>地图编号 / 类型</th>
+                <th>尺寸</th>
+                <th>种子</th>
+                <th>连通无环</th>
+                <th>死胡同数</th>
+                <th>BFS (长度/扩展)</th>
+                <th>DFS (长度/扩展)</th>
+                <th>A* (长度/扩展)</th>
+                <th>Greedy (长度/扩展)</th>
+                <th>Python RL (长度/收敛)</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="expBenchmarkTableBody">
+              <tr><td colspan="11" class="empty-cell">暂无实验结果，请点击右上角“一键运行全套实验”加载数据</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         视图 4：总实验报告展示中心 (Total Experiment Report Showcase)
+         ===================================================================== -->
+    <section id="view-report" class="view-section">
+      <div class="report-topbar-card">
+        <div>
+          <span class="lang-tag tag-rep">EXPERIMENT REPORT CENTER · 实验报告总展示入口</span>
+          <h2>迷宫生成与智能寻路综合实验报告展示中心</h2>
+          <p>实时同步并渲染工作区 <code>report/实验报告.md</code> 与 <code>datas/</code> 最新实验统计数据，支持暗夜阅读与学术白底打印视图。</p>
+        </div>
+        <div class="report-actions">
+          <button class="btn btn-glass" id="btnReloadReport">↻ 重新加载报告与实验数据</button>
+          <button class="btn btn-glass" data-switch-view="hub">⌂ 返回总控大厅</button>
+        </div>
+      </div>
+
+      <div class="report-layout">
+        <!-- 左侧目录大纲与实验数据快照 -->
+        <aside class="panel report-sidebar">
+          <h3>📑 报告章节导航</h3>
+          <div id="reportTocList" class="toc-list"></div>
+
+          <div class="panel-divider"></div>
+          <h3>✅ 提交材料自检指引</h3>
+          <ul class="checklist-mini">
+            <li><code>code/c_core/</code> C 源码与构建脚本</li>
+            <li><code>code/rl/</code> Python 强化学习模块</li>
+            <li><code>dataset/manual/</code> 本人两张独立小图</li>
+            <li><code>dataset/generated/</code> 12 张对比生成地图</li>
+            <li><code>report/实验报告.md</code> 实验报告正文</li>
+            <li><code>report/智能体交互提示词清单.md</code></li>
+          </ul>
+        </aside>
+
+        <!-- 右侧完整 Markdown 报告渲染正文 + 嵌入数据可视化卡片 -->
+        <div class="panel report-paper">
+          <div id="reportLiveSummaryBox" class="report-live-summary"></div>
+          <article id="reportMarkdownBody" class="markdown-body">
+            正在加载实验报告...
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 手绘/文本地图粘贴导入弹窗 -->
+  <div class="modal-backdrop" id="editorModal" style="display:none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>📝 粘贴或手工编写文本迷宫（遵循任务书 2.4 格式）</h3>
+        <button class="icon-btn" id="btnCloseEditorModal">✕</button>
+      </div>
+      <p class="modal-tip">
+        首行填写 <code>H W</code>（<code>3 ≤ H, W ≤ 101</code>），随后 H 行由 <code>#</code>（墙）、<code>.</code>（路）、<code>S</code>（起点）、<code>T</code>（终点）组成，最外圈必须为 <code>#</code>。可用于快速核验你自己画的“可达有环图”和“不可达图”！
+      </p>
+      <div class="form-row-2" style="margin-bottom:10px;">
+        <div>
+          <label class="field-label">地图显示标签</label>
+          <input type="text" id="customMapLabelInput" class="input-ctrl" value="自定义手绘测试地图" />
+        </div>
+        <div class="modal-preset-btns">
+          <button class="chip" id="btnFillLoopTemplate">填入 5×7 有环模板</button>
+          <button class="chip" id="btnFillUnreachTemplate">填入 5×5 不可达模板</button>
+        </div>
+      </div>
+      <textarea id="customMapTextarea" class="code-textarea" rows="11" spellcheck="false">5 7
+#######
+#S....#
+#.###.#
+#T....#
+#######</textarea>
+      <div class="modal-footer">
+        <button class="btn btn-glass" id="btnCancelEditorModal">取消</button>
+        <button class="btn btn-primary" id="btnApplyCustomMap">✓ 校验并加载到舞台</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

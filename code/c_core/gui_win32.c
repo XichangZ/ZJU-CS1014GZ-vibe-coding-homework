@@ -772,10 +772,10 @@ static void reload_report_and_bench_files(void) {
  * 7. Python RL 结果解析与后台异步工作线程（保证训练与批量实验时界面 0 卡顿）
  * ============================================================================ */
 static bool parse_rl_json_into_state(const char *json_path) {
+    trace_init(G.trace);
     char *txt = load_text_file(json_path);
     if (!txt) return false;
 
-    trace_init(G.trace);
     const char *tr_sec = find_json_field(txt, NULL, "trace");
     if (!tr_sec) {
         char err[192] = "";
@@ -1688,6 +1688,10 @@ static void paint_view_arena(HDC hdc, int W, int H) {
                 kpi_found = "✗ 无路可达";
                 strcpy(kpi_len, "无路");
                 st_border = T->accent_rose;
+            } else if (G.trace->status == SEARCH_INVALID_MAZE) {
+                kpi_found = "✗ 运行异常";
+                strcpy(kpi_len, "异常");
+                st_border = T->accent_rose;
             } else {
                 kpi_found = "⚠ 达上限";
                 st_border = T->accent_amber;
@@ -2508,7 +2512,8 @@ static LRESULT CALLBACK StudioWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM
                     show_toast(G.trace->message, G.trace->status != SEARCH_FOUND);
                 }
             } else {
-                show_toast("未能调用 Python RL 脚本（请确认本机已安装 Python 3）", true);
+                show_toast(G.trace->message[0] ? G.trace->message
+                                               : "未能调用 Python RL 脚本（请确认本机已安装 Python 3）", true);
             }
             probe_all_implementations();
             InvalidateRect(hwnd, NULL, FALSE);

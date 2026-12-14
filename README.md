@@ -105,7 +105,7 @@ flowchart LR
 | 迷宫寻路 (C) | `code/c_core/maze_solve.c` | `solve_dfs` | 基础必做 | `[PASS]` 已实现 | 5×7 有环图 `len=10, exp=11`，5×5 不可达图正常终止 |
 | 迷宫寻路 (C) | `code/c_core/maze_solve.c` | `solve_astar` | 进阶拓展 | `[TODO]` 待补充 | 框架已提供 `MinHeap` 与 `manhattan_dist`，待补充核心逻辑 |
 | 迷宫寻路 (C) | `code/c_core/maze_solve.c` | `solve_greedy` | 进阶拓展 | `[TODO]` 待补充 | 框架已提供 `MinHeap` 与启发函数接口，待补充核心逻辑 |
-| 强化学习 (Py) | `code/rl/rl_agent.py` | `RLMazeAgent.select_action` / `update` | 自主拓展 | `[TODO]` 已实现 | 训练台、热力图与消融脚本已就绪；完成后设 `IS_RL_IMPLEMENTED = True` |
+| 强化学习 (Py) | `code/rl/rl_agent.py` | `RLMazeAgent.select_action` / `update` | 自主拓展 | `[PASS]` 已实现 | `Q-Learning` / `SARSA` 均已就绪（5×7 有环图收敛至最短路 `len=2`，不可达图安全截断） |
 
 ### 2.3 过程留痕与独立性保障
 - **Prompt 交互清单**：`report/智能体交互提示词清单.md` 完整记录所用 AI 工具、模型版本、发送时间及原始 Prompt（含 `P001` 架构分工指令）。

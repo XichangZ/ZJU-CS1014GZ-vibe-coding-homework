@@ -95,12 +95,12 @@ class RLMazeAgent:
         #      - 若 greedy=True（最终路径展示），可返回 best_actions[0] 保持上/右/下/左确定性顺序；
         #      - 若在训练期，可用 self.rng.choice(best_actions) 随机打破平局以鼓励均匀探索！
         if(not greedy and self.rng.random() < epsilon):
-            out = int(self.rng.randint(0,4))
+            out = int(self.rng.randint(0, self.num_actions - 1))
             return out
         else:
             q_vals = self.get_q_values(state)
             max_q = max(q_vals)
-            best_actions = [a for a,q in enumerate(q_vals) if abs(q - max_q)<1e-9 ]
+            best_actions = [a for a,q in enumerate(q_vals) if abs(q - max_q)<1e-9]
             if(greedy):
                 return best_actions[0]
             else:
@@ -152,11 +152,11 @@ class RLMazeAgent:
             if(self.mode == "sarsa" and next_action is not None):
                 next_q = self.q_table[next_state[0]][next_state[1]][next_action]
             else:
-                next_q = max(self.q_table[state[0]][state[1]][next_action])
+                next_q = max(self.q_table[next_state[0]][next_state[1]])
             td_target = reward + self.gamma * next_q
         td_error = td_target - old_q
-        self.q_table[state[0]][state[1]][next_action] = old_q + self.alpha * td_error
-        return abs(td_error)
+        self.q_table[state[0]][state[1]][action] = old_q + self.alpha * td_error
+        return float(abs(td_error))
 
     # -------------------------------------------------------------------------
     # [强化学习可选拓展] 自定义奖励塑形函数 (Reward Shaping)

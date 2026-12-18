@@ -8,54 +8,38 @@
       "room_cols": 10,
       "seed": 1,
       "file": "dataset/generated/backtracker_10x10_seed1.txt",
-      "generated": false,
-      "gen_elapsed_us": 3.4,
-      "dead_end_rooms": 0,
-      "all_connected": false,
-      "is_acyclic": false,
+      "generated": true,
+      "gen_elapsed_us": 15.5,
+      "dead_end_rooms": 17,
+      "all_connected": true,
+      "is_acyclic": true,
       "solvers": {
         "bfs": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
+          "status": 0,
+          "found": true,
+          "path_length": 56,
+          "expanded_count": 67,
+          "elapsed_us": 87.7,
+          "valid": true
         },
         "dfs": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
-        },
-        "astar": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
-        },
-        "greedy": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
+          "status": 0,
+          "found": true,
+          "path_length": 56,
+          "expanded_count": 61,
+          "elapsed_us": 17.9,
+          "valid": true
         },
         "rl": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "convergence_episode": null
+          "status": 0,
+          "found": true,
+          "path_length": 56,
+          "expanded_count": 57,
+          "elapsed_us": 85591.0,
+          "convergence_episode": 140
         }
       },
-      "shortest_distance": -1
+      "shortest_distance": 56
     },
     {
       "id": "backtracker_10x10_seed2",
@@ -65,54 +49,38 @@
       "room_cols": 10,
       "seed": 2,
       "file": "dataset/generated/backtracker_10x10_seed2.txt",
-      "generated": false,
-      "gen_elapsed_us": 0.3,
-      "dead_end_rooms": 0,
-      "all_connected": false,
-      "is_acyclic": false,
+      "generated": true,
+      "gen_elapsed_us": 5.2,
+      "dead_end_rooms": 11,
+      "all_connected": true,
+      "is_acyclic": true,
       "solvers": {
         "bfs": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
+          "status": 0,
+          "found": true,
+          "path_length": 112,
+          "expanded_count": 149,
+          "elapsed_us": 4.1,
+          "valid": true
         },
         "dfs": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
-        },
-        "astar": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
-        },
-        "greedy": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
+          "status": 0,
+          "found": true,
+          "path_length": 112,
+          "expanded_count": 163,
+          "elapsed_us": 4.0,
+          "valid": true
         },
         "rl": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "convergence_episode": null
+          "status": 0,
+          "found": true,
+          "path_length": 112,
+          "expanded_count": 113,
+          "elapsed_us": 143099.8,
+          "convergence_episode": 220
         }
       },
-      "shortest_distance": -1
+      "shortest_distance": 112
     },
     {
       "id": "backtracker_10x10_seed3",
@@ -122,54 +90,38 @@
       "room_cols": 10,
       "seed": 3,
       "file": "dataset/generated/backtracker_10x10_seed3.txt",
-      "generated": false,
-      "gen_elapsed_us": 0.3,
-      "dead_end_rooms": 0,
-      "all_connected": false,
-      "is_acyclic": false,
+      "generated": true,
+      "gen_elapsed_us": 4.3,
+      "dead_end_rooms": 11,
+      "all_connected": true,
+      "is_acyclic": true,
       "solvers": {
         "bfs": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
+          "status": 0,
+          "found": true,
+          "path_length": 60,
+          "expanded_count": 77,
+          "elapsed_us": 2.9,
+          "valid": true
         },
         "dfs": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
-        },
-        "astar": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
-        },
-        "greedy": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
+          "status": 0,
+          "found": true,
+          "path_length": 60,
+          "expanded_count": 121,
+          "elapsed_us": 3.8,
+          "valid": true
         },
         "rl": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "convergence_episode": null
+          "status": 0,
+          "found": true,
+          "path_length": 60,
+          "expanded_count": 61,
+          "elapsed_us": 84106.6,
+          "convergence_episode": 160
         }
       },
-      "shortest_distance": -1
+      "shortest_distance": 60
     },
     {
       "id": "backtracker_20x20_seed1",
@@ -179,54 +131,38 @@
       "room_cols": 20,
       "seed": 1,
       "file": "dataset/generated/backtracker_20x20_seed1.txt",
-      "generated": false,
-      "gen_elapsed_us": 0.4,
-      "dead_end_rooms": 0,
-      "all_connected": false,
-      "is_acyclic": false,
+      "generated": true,
+      "gen_elapsed_us": 14.4,
+      "dead_end_rooms": 42,
+      "all_connected": true,
+      "is_acyclic": true,
       "solvers": {
         "bfs": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
+          "status": 0,
+          "found": true,
+          "path_length": 188,
+          "expanded_count": 243,
+          "elapsed_us": 7.6,
+          "valid": true
         },
         "dfs": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
-        },
-        "astar": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
-        },
-        "greedy": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
+          "status": 0,
+          "found": true,
+          "path_length": 188,
+          "expanded_count": 217,
+          "elapsed_us": 5.4,
+          "valid": true
         },
         "rl": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "convergence_episode": null
+          "status": 0,
+          "found": true,
+          "path_length": 188,
+          "expanded_count": 189,
+          "elapsed_us": 848414.9,
+          "convergence_episode": 220
         }
       },
-      "shortest_distance": -1
+      "shortest_distance": 188
     },
     {
       "id": "backtracker_20x20_seed2",
@@ -236,54 +172,38 @@
       "room_cols": 20,
       "seed": 2,
       "file": "dataset/generated/backtracker_20x20_seed2.txt",
-      "generated": false,
-      "gen_elapsed_us": 0.3,
-      "dead_end_rooms": 0,
-      "all_connected": false,
-      "is_acyclic": false,
+      "generated": true,
+      "gen_elapsed_us": 14.0,
+      "dead_end_rooms": 44,
+      "all_connected": true,
+      "is_acyclic": true,
       "solvers": {
         "bfs": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
+          "status": 0,
+          "found": true,
+          "path_length": 332,
+          "expanded_count": 541,
+          "elapsed_us": 14.1,
+          "valid": true
         },
         "dfs": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
-        },
-        "astar": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
-        },
-        "greedy": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
+          "status": 0,
+          "found": true,
+          "path_length": 332,
+          "expanded_count": 705,
+          "elapsed_us": 14.8,
+          "valid": true
         },
         "rl": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "convergence_episode": null
+          "status": 0,
+          "found": true,
+          "path_length": 332,
+          "expanded_count": 333,
+          "elapsed_us": 1380456.6,
+          "convergence_episode": 380
         }
       },
-      "shortest_distance": -1
+      "shortest_distance": 332
     },
     {
       "id": "backtracker_20x20_seed3",
@@ -293,54 +213,38 @@
       "room_cols": 20,
       "seed": 3,
       "file": "dataset/generated/backtracker_20x20_seed3.txt",
-      "generated": false,
-      "gen_elapsed_us": 0.5,
-      "dead_end_rooms": 0,
-      "all_connected": false,
-      "is_acyclic": false,
+      "generated": true,
+      "gen_elapsed_us": 14.3,
+      "dead_end_rooms": 40,
+      "all_connected": true,
+      "is_acyclic": true,
       "solvers": {
         "bfs": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
+          "status": 0,
+          "found": true,
+          "path_length": 264,
+          "expanded_count": 393,
+          "elapsed_us": 10.6,
+          "valid": true
         },
         "dfs": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
-        },
-        "astar": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
-        },
-        "greedy": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
+          "status": 0,
+          "found": true,
+          "path_length": 264,
+          "expanded_count": 681,
+          "elapsed_us": 14.7,
+          "valid": true
         },
         "rl": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "convergence_episode": null
+          "status": 0,
+          "found": true,
+          "path_length": 264,
+          "expanded_count": 265,
+          "elapsed_us": 977765.0,
+          "convergence_episode": 280
         }
       },
-      "shortest_distance": -1
+      "shortest_distance": 264
     },
     {
       "id": "prim_10x10_seed1",
@@ -350,54 +254,38 @@
       "room_cols": 10,
       "seed": 1,
       "file": "dataset/generated/prim_10x10_seed1.txt",
-      "generated": false,
-      "gen_elapsed_us": 0.3,
-      "dead_end_rooms": 0,
-      "all_connected": false,
-      "is_acyclic": false,
+      "generated": true,
+      "gen_elapsed_us": 4.3,
+      "dead_end_rooms": 31,
+      "all_connected": true,
+      "is_acyclic": true,
       "solvers": {
         "bfs": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
+          "status": 0,
+          "found": true,
+          "path_length": 36,
+          "expanded_count": 194,
+          "elapsed_us": 5.7,
+          "valid": true
         },
         "dfs": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
-        },
-        "astar": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
-        },
-        "greedy": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
+          "status": 0,
+          "found": true,
+          "path_length": 36,
+          "expanded_count": 103,
+          "elapsed_us": 3.3,
+          "valid": true
         },
         "rl": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "convergence_episode": null
+          "status": 0,
+          "found": true,
+          "path_length": 36,
+          "expanded_count": 37,
+          "elapsed_us": 86313.3,
+          "convergence_episode": 140
         }
       },
-      "shortest_distance": -1
+      "shortest_distance": 36
     },
     {
       "id": "prim_10x10_seed2",
@@ -407,54 +295,38 @@
       "room_cols": 10,
       "seed": 2,
       "file": "dataset/generated/prim_10x10_seed2.txt",
-      "generated": false,
-      "gen_elapsed_us": 0.3,
-      "dead_end_rooms": 0,
-      "all_connected": false,
-      "is_acyclic": false,
+      "generated": true,
+      "gen_elapsed_us": 4.5,
+      "dead_end_rooms": 26,
+      "all_connected": true,
+      "is_acyclic": true,
       "solvers": {
         "bfs": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
+          "status": 0,
+          "found": true,
+          "path_length": 40,
+          "expanded_count": 199,
+          "elapsed_us": 5.3,
+          "valid": true
         },
         "dfs": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
-        },
-        "astar": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
-        },
-        "greedy": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
+          "status": 0,
+          "found": true,
+          "path_length": 40,
+          "expanded_count": 143,
+          "elapsed_us": 3.7,
+          "valid": true
         },
         "rl": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "convergence_episode": null
+          "status": 0,
+          "found": true,
+          "path_length": 40,
+          "expanded_count": 41,
+          "elapsed_us": 91263.3,
+          "convergence_episode": 140
         }
       },
-      "shortest_distance": -1
+      "shortest_distance": 40
     },
     {
       "id": "prim_10x10_seed3",
@@ -464,54 +336,38 @@
       "room_cols": 10,
       "seed": 3,
       "file": "dataset/generated/prim_10x10_seed3.txt",
-      "generated": false,
-      "gen_elapsed_us": 0.3,
-      "dead_end_rooms": 0,
-      "all_connected": false,
-      "is_acyclic": false,
+      "generated": true,
+      "gen_elapsed_us": 4.0,
+      "dead_end_rooms": 35,
+      "all_connected": true,
+      "is_acyclic": true,
       "solvers": {
         "bfs": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
+          "status": 0,
+          "found": true,
+          "path_length": 40,
+          "expanded_count": 197,
+          "elapsed_us": 7.5,
+          "valid": true
         },
         "dfs": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
-        },
-        "astar": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
-        },
-        "greedy": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
+          "status": 0,
+          "found": true,
+          "path_length": 40,
+          "expanded_count": 123,
+          "elapsed_us": 3.9,
+          "valid": true
         },
         "rl": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "convergence_episode": null
+          "status": 0,
+          "found": true,
+          "path_length": 40,
+          "expanded_count": 41,
+          "elapsed_us": 84097.7,
+          "convergence_episode": 120
         }
       },
-      "shortest_distance": -1
+      "shortest_distance": 40
     },
     {
       "id": "prim_20x20_seed1",
@@ -521,54 +377,38 @@
       "room_cols": 20,
       "seed": 1,
       "file": "dataset/generated/prim_20x20_seed1.txt",
-      "generated": false,
-      "gen_elapsed_us": 0.5,
-      "dead_end_rooms": 0,
-      "all_connected": false,
-      "is_acyclic": false,
+      "generated": true,
+      "gen_elapsed_us": 13.7,
+      "dead_end_rooms": 128,
+      "all_connected": true,
+      "is_acyclic": true,
       "solvers": {
         "bfs": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
+          "status": 0,
+          "found": true,
+          "path_length": 84,
+          "expanded_count": 792,
+          "elapsed_us": 17.0,
+          "valid": true
         },
         "dfs": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
-        },
-        "astar": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
-        },
-        "greedy": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
+          "status": 0,
+          "found": true,
+          "path_length": 84,
+          "expanded_count": 379,
+          "elapsed_us": 8.4,
+          "valid": true
         },
         "rl": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "convergence_episode": null
+          "status": 0,
+          "found": true,
+          "path_length": 84,
+          "expanded_count": 85,
+          "elapsed_us": 728369.8,
+          "convergence_episode": 260
         }
       },
-      "shortest_distance": -1
+      "shortest_distance": 84
     },
     {
       "id": "prim_20x20_seed2",
@@ -578,54 +418,38 @@
       "room_cols": 20,
       "seed": 2,
       "file": "dataset/generated/prim_20x20_seed2.txt",
-      "generated": false,
-      "gen_elapsed_us": 0.3,
-      "dead_end_rooms": 0,
-      "all_connected": false,
-      "is_acyclic": false,
+      "generated": true,
+      "gen_elapsed_us": 13.0,
+      "dead_end_rooms": 123,
+      "all_connected": true,
+      "is_acyclic": true,
       "solvers": {
         "bfs": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
+          "status": 0,
+          "found": true,
+          "path_length": 80,
+          "expanded_count": 795,
+          "elapsed_us": 17.7,
+          "valid": true
         },
         "dfs": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
-        },
-        "astar": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
-        },
-        "greedy": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
+          "status": 0,
+          "found": true,
+          "path_length": 80,
+          "expanded_count": 467,
+          "elapsed_us": 10.2,
+          "valid": true
         },
         "rl": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "convergence_episode": null
+          "status": 0,
+          "found": true,
+          "path_length": 80,
+          "expanded_count": 81,
+          "elapsed_us": 702202.9,
+          "convergence_episode": 260
         }
       },
-      "shortest_distance": -1
+      "shortest_distance": 80
     },
     {
       "id": "prim_20x20_seed3",
@@ -635,54 +459,38 @@
       "room_cols": 20,
       "seed": 3,
       "file": "dataset/generated/prim_20x20_seed3.txt",
-      "generated": false,
-      "gen_elapsed_us": 0.4,
-      "dead_end_rooms": 0,
-      "all_connected": false,
-      "is_acyclic": false,
+      "generated": true,
+      "gen_elapsed_us": 12.5,
+      "dead_end_rooms": 121,
+      "all_connected": true,
+      "is_acyclic": true,
       "solvers": {
         "bfs": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
+          "status": 0,
+          "found": true,
+          "path_length": 84,
+          "expanded_count": 799,
+          "elapsed_us": 15.0,
+          "valid": true
         },
         "dfs": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
-        },
-        "astar": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
-        },
-        "greedy": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "valid": false
+          "status": 0,
+          "found": true,
+          "path_length": 84,
+          "expanded_count": 417,
+          "elapsed_us": 8.3,
+          "valid": true
         },
         "rl": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "convergence_episode": null
+          "status": 0,
+          "found": true,
+          "path_length": 84,
+          "expanded_count": 85,
+          "elapsed_us": 735333.7,
+          "convergence_episode": 300
         }
       },
-      "shortest_distance": -1
+      "shortest_distance": 84
     }
   ],
   "special_maps": [
@@ -693,44 +501,28 @@
       "width": 7,
       "solvers": {
         "bfs": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.1,
-          "valid": false
+          "status": 0,
+          "found": true,
+          "path_length": 2,
+          "expanded_count": 5,
+          "elapsed_us": 0.6,
+          "valid": true
         },
         "dfs": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.3,
-          "valid": false
-        },
-        "astar": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.2,
-          "valid": false
-        },
-        "greedy": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.2,
-          "valid": false
+          "status": 0,
+          "found": true,
+          "path_length": 10,
+          "expanded_count": 11,
+          "elapsed_us": 0.8,
+          "valid": true
         },
         "rl": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
-          "convergence_episode": null
+          "status": 0,
+          "found": true,
+          "path_length": 2,
+          "expanded_count": 3,
+          "elapsed_us": 2571.2,
+          "convergence_episode": 40
         }
       }
     },
@@ -741,43 +533,27 @@
       "width": 5,
       "solvers": {
         "bfs": {
-          "status": -1,
+          "status": 1,
           "found": false,
           "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.1,
+          "expanded_count": 1,
+          "elapsed_us": 0.4,
           "valid": false
         },
         "dfs": {
-          "status": -1,
+          "status": 1,
           "found": false,
           "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.2,
-          "valid": false
-        },
-        "astar": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.1,
-          "valid": false
-        },
-        "greedy": {
-          "status": -1,
-          "found": false,
-          "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.2,
+          "expanded_count": 1,
+          "elapsed_us": 0.4,
           "valid": false
         },
         "rl": {
-          "status": -1,
+          "status": 2,
           "found": false,
           "path_length": -1,
-          "expanded_count": 0,
-          "elapsed_us": 0.0,
+          "expanded_count": 1,
+          "elapsed_us": 39828.5,
           "convergence_episode": null
         }
       }

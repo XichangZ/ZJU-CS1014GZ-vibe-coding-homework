@@ -12,7 +12,7 @@
     algorithms: null,
     maps: [],
 
-    selectedAlgo: "bfs", // "bfs" | "dfs" | "astar" | "greedy" | "rl"
+    selectedAlgo: "bfs", // "bfs" | "dfs" | "rl"
     trace: null,
     rlTraining: null,
     rlOverlay: null,
@@ -35,8 +35,6 @@
   const ALGO_LABELS = {
     bfs: "BFS 广度优先 (C)",
     dfs: "DFS 深度优先 (C)",
-    astar: "A* 启发式 (C)",
-    greedy: "Greedy 贪心 (C)",
     rl: "强化学习 RL (Python)",
   };
 
@@ -140,8 +138,6 @@
 
     setBadge("badge-sol-bfs", sols.bfs?.implemented);
     setBadge("badge-sol-dfs", sols.dfs?.implemented);
-    setBadge("badge-sol-astar", sols.astar?.implemented, true);
-    setBadge("badge-sol-greedy", sols.greedy?.implemented, true);
     setBadge("badge-sol-rl", sols.rl?.implemented);
 
     const genReqDone = (gens.backtracker?.implemented ? 1 : 0) + (gens.prim?.implemented ? 1 : 0);
@@ -151,17 +147,14 @@
       genSummaryEl.className = `status-badge ${genReqDone === 2 ? "badge-ready" : "badge-todo"}`;
     }
 
-    const cList = [
-      gens.backtracker, gens.prim, gens.custom_ext,
-      sols.bfs, sols.dfs, sols.astar, sols.greedy,
-    ];
+    const cList = [gens.backtracker, gens.prim, sols.bfs, sols.dfs];
     const cDone = cList.filter((x) => x && x.implemented).length;
     const rlDone = sols.rl?.implemented ? 1 : 0;
     const totalDone = cDone + rlDone;
 
-    document.getElementById("readinessText").textContent = `模块就绪 ${totalDone} / 8`;
-    document.getElementById("hubCReadyCount").textContent = `${cDone} / 7 已实现`;
-    document.getElementById("hubRLReadyState").textContent = rlDone ? "✓ 已就绪 (Python)" : "待补充 ##YOUR CODE HERE##";
+    document.getElementById("readinessText").textContent = `模块就绪 ${totalDone} / 5`;
+    document.getElementById("hubCReadyCount").textContent = `${cDone} / 4 已实现`;
+    document.getElementById("hubRLReadyState").textContent = rlDone ? "✓ 已就绪 (Python)" : "待补充";
   }
 
   function populateMapSelect() {
@@ -985,8 +978,6 @@
           <td>${m.generated ? m.dead_end_rooms : "-"}</td>
           <td>${fmtSolverCell(sols.bfs)}</td>
           <td>${fmtSolverCell(sols.dfs)}</td>
-          <td>${fmtSolverCell(sols.astar)}</td>
-          <td>${fmtSolverCell(sols.greedy)}</td>
           <td>${fmtSolverCell(sols.rl, true)}</td>
           <td>${
             m.generated
@@ -1006,8 +997,6 @@
           <td>-</td>
           <td>${fmtSolverCell(sols.bfs)}</td>
           <td>${fmtSolverCell(sols.dfs)}</td>
-          <td>${fmtSolverCell(sols.astar)}</td>
-          <td>${fmtSolverCell(sols.greedy)}</td>
           <td>${fmtSolverCell(sols.rl, true)}</td>
           <td><button class="btn btn-sm btn-glass" data-open-map="${sp.file}">载入演示</button></td>
         </tr>`);
@@ -1063,8 +1052,6 @@
       const solverKeys = [
         { k: "bfs", name: "BFS" },
         { k: "dfs", name: "DFS" },
-        { k: "astar", name: "A*" },
-        { k: "greedy", name: "Greedy" },
         { k: "rl", name: "RL" },
       ];
       drawGroupedBarChart(
@@ -1149,6 +1136,21 @@
 
   function inlineFormat(text) {
     let out = escapeHtml(text);
+    out = out
+      .replace(/\\text\{([^}]+)\}/g, "$1")
+      .replace(/\\varepsilon/g, "ε")
+      .replace(/\\alpha/g, "α")
+      .replace(/\\gamma/g, "γ")
+      .replace(/\\approx/g, "≈")
+      .replace(/\\times/g, "×")
+      .replace(/\\dots/g, "…")
+      .replace(/\\sim/g, "~")
+      .replace(/\\to/g, "→")
+      .replace(/\\in/g, "∈")
+      .replace(/\\le/g, "≤")
+      .replace(/\\ge/g, "≥")
+      .replace(/\\pm/g, "±")
+      .replace(/\$([^$]+)\$/g, "$1");
     out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
     out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
@@ -1216,7 +1218,7 @@
         flushTable();
       }
 
-      const hMatch = line.match(/^(#{1,3})\s+(.+)$/);
+      const hMatch = line.match(/^(#{1,4})\s+(.+)$/);
       if (hMatch) {
         flushList();
         const level = hMatch[1].length;
@@ -1415,7 +1417,7 @@
     document.getElementById("btnRunAllOnCurrent").addEventListener("click", async () => {
       stopPlayTimer();
       const origAlgo = state.selectedAlgo;
-      for (const slug of ["bfs", "dfs", "astar", "greedy"]) {
+      for (const slug of ["bfs", "dfs"]) {
         const res = await apiPost("/api/solve/c", { algo: slug });
         if (res.ok && res.trace && res.trace.status !== "NOT_IMPLEMENTED") {
           state.sameMazeRecords[slug] = {

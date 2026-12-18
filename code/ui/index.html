@@ -70,19 +70,19 @@
           <div class="hero-eyebrow">ZJU PROGRAMMING &amp; ALGORITHMS PROJECT · 混合架构实验平台</div>
           <h1 class="hero-title">迷宫生成与多策略智能寻路总控界面</h1>
           <p class="hero-desc">
-            底层迷宫生成与经典搜索（随机回溯、随机化 Prim、BFS、DFS、A*、Greedy）由 <strong>C11 高性能核心引擎</strong> 驱动；
+            底层迷宫生成与经典搜索（随机回溯、随机化 Prim、BFS、DFS）由 <strong>C11 高性能核心引擎</strong> 驱动；
             智能强化学习寻路（Q-Learning / SARSA）通过 <strong>Python RL 实验接口</strong> 无缝桥接。
             点击下方任意功能卡片，即可一键进入对应算法的单步/动画探路演示或查阅完整实验报告。
           </p>
           <div class="hero-cta-row">
             <button class="btn btn-primary btn-lg" data-jump-algo="bfs">
-              ▶ 立即进入探路展示舞台
+              ▶ 进入算法探路舞台
             </button>
             <button class="btn btn-glass btn-lg" data-switch-view="report">
-              ▤ 打开总实验报告展示入口
+              查阅总实验报告
             </button>
             <button class="btn btn-glass btn-lg" data-switch-view="experiments">
-              ⚗ 运行自动化对比实验
+              运行自动化对比实验
             </button>
           </div>
         </div>
@@ -97,12 +97,12 @@
               <span class="mini-val" id="hubActiveMapSize">5 × 7</span>
             </div>
             <div class="mini-stat">
-              <span class="mini-label">C 核心算法槽位</span>
-              <span class="mini-val" id="hubCReadyCount">0 / 7 已实现</span>
+              <span class="mini-label">C 核心算法模块</span>
+              <span class="mini-val" id="hubCReadyCount">0 / 4 已实现</span>
             </div>
             <div class="mini-stat">
               <span class="mini-label">Python RL 接口</span>
-              <span class="mini-val" id="hubRLReadyState">待补充</span>
+              <span class="mini-val" id="hubRLReadyState">检测中</span>
             </div>
           </div>
         </div>
@@ -111,8 +111,8 @@
       <!-- 算法探路分入口矩阵 -->
       <div class="section-header">
         <div>
-          <h2>🧭 算法探路展示分入口</h2>
-          <p>点击任一算法卡片上的按钮，直接进入该算法的交互式探路展厅（支持开始、暂停、精确单步、重置与速度调节）</p>
+          <h2>核心模块入口</h2>
+          <p>点击任一算法卡片直达交互式探路展厅（支持开始、暂停、精确单步、重置与速度调节）</p>
         </div>
       </div>
 
@@ -145,36 +145,6 @@
             <span>特点：单路深入与回退</span>
           </div>
           <button class="btn btn-portal" data-jump-algo="dfs">进入 DFS 探路展示 →</button>
-        </article>
-
-        <!-- A* 卡片 -->
-        <article class="portal-card" data-card-algo="astar">
-          <div class="portal-top">
-            <span class="lang-tag tag-c-ext">C 语言 · 进阶拓展</span>
-            <span class="status-badge" id="badge-sol-astar">检测中</span>
-          </div>
-          <h3>A* 启发式搜索探路</h3>
-          <p>综合已走步数代价 <code>g(n)</code> 与曼哈顿启发估计 <code>h(n)</code> 构造最小二叉堆，兼顾最短路径保证与更少的节点扩展量。</p>
-          <div class="portal-meta">
-            <span>评估函数：f(n) = g(n) + h(n)</span>
-            <span>最优性：可采纳启发最短</span>
-          </div>
-          <button class="btn btn-portal" data-jump-algo="astar">进入 A* 探路展示 →</button>
-        </article>
-
-        <!-- Greedy 卡片 -->
-        <article class="portal-card" data-card-algo="greedy">
-          <div class="portal-top">
-            <span class="lang-tag tag-c-ext">C 语言 · 进阶拓展</span>
-            <span class="status-badge" id="badge-sol-greedy">检测中</span>
-          </div>
-          <h3>Greedy 贪心最佳优先探路</h3>
-          <p>仅依据到终点 T 的曼哈顿距离 <code>h(n)</code> 贪心朝目标冲刺，用于对比观察“极低搜索扩展量”与“次优路径”之间的取舍。</p>
-          <div class="portal-meta">
-            <span>评估函数：f(n) = h(n)</span>
-            <span>特点：目标导向极速推进</span>
-          </div>
-          <button class="btn btn-portal" data-jump-algo="greedy">进入 Greedy 探路展示 →</button>
         </article>
 
         <!-- Python RL 卡片 -->
@@ -211,7 +181,7 @@
       <!-- 实验与总报告双大卡 -->
       <div class="section-header" style="margin-top: 28px;">
         <div>
-          <h2>📊 实验控制与总报告入口</h2>
+          <h2>实验控制与总报告入口</h2>
           <p>一键完成 12 张标准生成地图对比实验、强化学习多种子超参消融实验，并进入总实验报告展示中心</p>
         </div>
       </div>
@@ -246,7 +216,7 @@
         <aside class="panel arena-left">
           <div class="panel-block">
             <div class="block-title-row">
-              <h3>🧱 迷宫生成设置 (C)</h3>
+              <h3>迷宫生成设置 (C11)</h3>
               <span class="tiny-hint">2 ≤ R,C ≤ 50</span>
             </div>
 
@@ -254,7 +224,6 @@
             <select id="genAlgoSelect" class="input-ctrl">
               <option value="backtracker">随机回溯 (Randomized Backtracker)</option>
               <option value="prim">随机化 Prim (随机前沿边)</option>
-              <option value="custom_ext">拓展生成器 (Kruskal / 自选)</option>
             </select>
 
             <div class="form-row-3">
@@ -342,12 +311,6 @@
               <button class="algo-tab" data-algo="dfs">
                 <span class="tab-dot c-dot"></span> DFS 深度优先 <small>C</small>
               </button>
-              <button class="algo-tab" data-algo="astar">
-                <span class="tab-dot ext-dot"></span> A* 启发搜索 <small>C</small>
-              </button>
-              <button class="algo-tab" data-algo="greedy">
-                <span class="tab-dot ext-dot"></span> Greedy 贪心 <small>C</small>
-              </button>
               <button class="algo-tab algo-tab-rl" data-algo="rl">
                 <span class="tab-dot rl-dot"></span> 强化学习 RL <small>Python</small>
               </button>
@@ -425,7 +388,7 @@
         <aside class="panel arena-right">
           <div class="panel-block">
             <div class="block-title-row">
-              <h3>📊 搜索状态与核心统计</h3>
+              <h3>搜索状态与核心统计</h3>
               <span class="algo-pill-badge" id="statCurrentAlgoBadge">BFS (C)</span>
             </div>
 
@@ -460,7 +423,7 @@
           <!-- Python 强化学习专属参数与收敛曲线面板（切换到 RL 时自动高亮展开） -->
           <div class="panel-block rl-control-box" id="rlControlPanel" style="display:none;">
             <div class="block-title-row">
-              <h3>🤖 Python 强化学习训练台</h3>
+              <h3>Python 强化学习训练台</h3>
               <span class="lang-tag tag-py">rl_agent.py</span>
             </div>
 
@@ -505,7 +468,7 @@
             </div>
 
             <button class="btn btn-portal-rl btn-block" id="btnTrainRL">
-              🚀 启动 RL 训练并推演路径
+              ▶ 启动 RL 训练并推演路径
             </button>
 
             <div class="rl-mini-chart-wrap">
@@ -519,11 +482,11 @@
 
           <div class="panel-divider"></div>
 
-          <!-- 同图多算法即时对比表（切换迷宫时自动重置，方便本人核验同图 BFS vs DFS vs A* vs RL） -->
+          <!-- 同图多算法即时对比表 -->
           <div class="panel-block">
             <div class="block-title-row">
-              <h3>⚖ 当前迷宫同图对比记录</h3>
-              <button class="link-btn" id="btnRunAllOnCurrent">一键同图跑全部</button>
+              <h3>当前迷宫同图对比</h3>
+              <button class="link-btn" id="btnRunAllOnCurrent">一键同图跑 BFS/DFS</button>
             </div>
             <div class="table-scroll-mini">
               <table class="mini-cmp-table">
@@ -555,12 +518,12 @@
           <h2>批量基准实验与强化学习超参消融控制台</h2>
           <p>
             自动执行任务书第 4 章规定的 <strong>12 张标准生成地图实验</strong>（随机回溯 vs 随机化 Prim × 10×10、20×20 × 种子 1,2,3）、
-            <strong>同图多求解器对比实验</strong>（BFS / DFS / A* / Greedy / RL）以及 <strong>Python 强化学习多种子超参消融实验</strong>（Q-Learning vs SARSA、学习率 α、折扣因子 γ 与 ε 退火调度）。
+            <strong>同图多求解器对比实验</strong>（BFS / DFS / Python RL）以及 <strong>Python 强化学习多种子超参消融实验</strong>（Q-Learning vs SARSA、学习率 α、折扣因子 γ 与 ε 退火调度）。
           </p>
         </div>
         <div class="exp-btn-stack">
           <button class="btn btn-primary btn-lg" id="btnRunAllExperiments">
-            🚀 一键运行全套实验 (C + Python RL)
+            ▶ 一键运行全套实验 (C + Python RL)
           </button>
           <div class="exp-sub-btns">
             <button class="btn btn-glass" id="btnRunCOnlyExp">仅运行 C 基准实验</button>
@@ -597,7 +560,7 @@
 
       <div class="panel" style="margin-top: 18px; padding: 20px;">
         <div class="block-title-row">
-          <h3>📋 12 张标准地图与特殊测试图实验明细表（点击“载入演示”可直接跳至探路舞台回放该图）</h3>
+          <h3>12 张标准地图与特殊测试图实验明细表（点击“载入演示”直接跳至探路舞台回放）</h3>
           <button class="btn btn-sm btn-primary" data-switch-view="report">前往总实验报告展示 →</button>
         </div>
         <div class="table-scroll">
@@ -611,14 +574,12 @@
                 <th>死胡同数</th>
                 <th>BFS (长度/扩展)</th>
                 <th>DFS (长度/扩展)</th>
-                <th>A* (长度/扩展)</th>
-                <th>Greedy (长度/扩展)</th>
                 <th>Python RL (长度/收敛)</th>
                 <th>操作</th>
               </tr>
             </thead>
             <tbody id="expBenchmarkTableBody">
-              <tr><td colspan="11" class="empty-cell">暂无实验结果，请点击右上角“一键运行全套实验”加载数据</td></tr>
+              <tr><td colspan="9" class="empty-cell">暂无实验结果，请点击右上角“一键运行全套实验”加载数据</td></tr>
             </tbody>
           </table>
         </div>

@@ -30,6 +30,9 @@ env/
 # 注：保留 datas/*.json、datas/experiment_tables.md 等实验汇总数据文件
 datas/runtime/
 
+# 个人实验报告与 Prompt 交互清单目录（本地保留，不提交至 Git）
+report/
+
 # 作业提交打包产物（由 pack_submission.ps1 生成）
 dist_submission/
 *_迷宫实验.zip

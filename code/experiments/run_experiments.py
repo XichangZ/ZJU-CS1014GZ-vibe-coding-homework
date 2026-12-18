@@ -93,8 +93,8 @@ def generate_markdown_tables(bench_data: Dict[str, Any], rl_ablation: Dict[str, 
         "",
         "## 1. 迷宫生成与求解综合对比表（12 张标准生成地图）",
         "",
-        "| 生成策略 | 逻辑尺寸 | 种子 | 连通无环 | 逻辑死胡同数 | 最短距离(BFS) | BFS(长度/扩展) | DFS(长度/扩展) | A*(长度/扩展) | Greedy(长度/扩展) | RL Q-Learning(长度/收敛回合) |",
-        "|---|---:|---:|:---:|---:|---:|---|---|---|---|---|",
+        "| 生成策略 | 逻辑尺寸 | 种子 | 连通无环 | 逻辑死胡同数 | 最短距离(BFS) | BFS(长度/扩展) | DFS(长度/扩展) | RL Q-Learning(长度/收敛回合) |",
+        "|---|---:|---:|:---:|---:|---:|---|---|---|",
     ]
 
     def fmt_sol(s: Dict[str, Any], is_rl: bool = False) -> str:
@@ -110,7 +110,7 @@ def generate_markdown_tables(bench_data: Dict[str, Any], rl_ablation: Dict[str, 
     for m in bench_data.get("generated_maps", []):
         if not m.get("generated"):
             lines.append(
-                f"| {m['generator_name']} | {m['room_rows']}×{m['room_cols']} | {m['seed']} | 待生成 | - | - | - | - | - | - | - |"
+                f"| {m['generator_name']} | {m['room_rows']}×{m['room_cols']} | {m['seed']} | 待生成 | - | - | - | - | - |"
             )
             continue
         ok_tree = "✓" if (m.get("all_connected") and m.get("is_acyclic")) else "✗"
@@ -119,7 +119,6 @@ def generate_markdown_tables(bench_data: Dict[str, Any], rl_ablation: Dict[str, 
             f"| {m['generator_name']} | {m['room_rows']}×{m['room_cols']} | {m['seed']} | {ok_tree} | "
             f"{m['dead_end_rooms']} | {m['shortest_distance']} | "
             f"{fmt_sol(sols.get('bfs'))} | {fmt_sol(sols.get('dfs'))} | "
-            f"{fmt_sol(sols.get('astar'))} | {fmt_sol(sols.get('greedy'))} | "
             f"{fmt_sol(sols.get('rl'), is_rl=True)} |"
         )
 
@@ -127,15 +126,14 @@ def generate_markdown_tables(bench_data: Dict[str, Any], rl_ablation: Dict[str, 
         "",
         "## 2. 有环与不可达地图验证表",
         "",
-        "| 测试地图 | 文件路径 | BFS | DFS | A* | Greedy | RL (Q-Learning) |",
-        "|---|---|---|---|---|---|---|",
+        "| 测试地图 | 文件路径 | BFS | DFS | RL (Q-Learning) |",
+        "|---|---|---|---|---|",
     ])
     for sp in bench_data.get("special_maps", []):
         sols = sp.get("solvers", {})
         lines.append(
             f"| {sp['label']} | `{sp['file']}` | "
             f"{fmt_sol(sols.get('bfs'))} | {fmt_sol(sols.get('dfs'))} | "
-            f"{fmt_sol(sols.get('astar'))} | {fmt_sol(sols.get('greedy'))} | "
             f"{fmt_sol(sols.get('rl'), is_rl=True)} |"
         )
 

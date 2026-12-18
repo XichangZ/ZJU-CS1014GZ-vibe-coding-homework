@@ -6,18 +6,16 @@
       "generator_name": "随机回溯 (Backtracker)",
       "room_rows": 10, "room_cols": 10, "seed": 1,
       "file": "dataset/generated/backtracker_10x10_seed1.txt",
-      "generated": false,
-      "gen_elapsed_us": 3.40,
-      "dead_end_rooms": 0,
-      "all_connected": false,
-      "is_acyclic": false,
+      "generated": true,
+      "gen_elapsed_us": 15.50,
+      "dead_end_rooms": 17,
+      "all_connected": true,
+      "is_acyclic": true,
       "solvers": {
-        "bfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "dfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "astar": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "greedy": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false}
+        "bfs": {"status": 0, "found": true, "path_length": 56, "expanded_count": 67, "elapsed_us": 87.70, "valid": true},
+        "dfs": {"status": 0, "found": true, "path_length": 56, "expanded_count": 61, "elapsed_us": 17.90, "valid": true}
       },
-      "shortest_distance": -1
+      "shortest_distance": 56
     }
     ,{
       "id": "backtracker_10x10_seed2",
@@ -25,18 +23,16 @@
       "generator_name": "随机回溯 (Backtracker)",
       "room_rows": 10, "room_cols": 10, "seed": 2,
       "file": "dataset/generated/backtracker_10x10_seed2.txt",
-      "generated": false,
-      "gen_elapsed_us": 0.30,
-      "dead_end_rooms": 0,
-      "all_connected": false,
-      "is_acyclic": false,
+      "generated": true,
+      "gen_elapsed_us": 5.20,
+      "dead_end_rooms": 11,
+      "all_connected": true,
+      "is_acyclic": true,
       "solvers": {
-        "bfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "dfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "astar": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "greedy": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false}
+        "bfs": {"status": 0, "found": true, "path_length": 112, "expanded_count": 149, "elapsed_us": 4.10, "valid": true},
+        "dfs": {"status": 0, "found": true, "path_length": 112, "expanded_count": 163, "elapsed_us": 4.00, "valid": true}
       },
-      "shortest_distance": -1
+      "shortest_distance": 112
     }
     ,{
       "id": "backtracker_10x10_seed3",
@@ -44,18 +40,16 @@
       "generator_name": "随机回溯 (Backtracker)",
       "room_rows": 10, "room_cols": 10, "seed": 3,
       "file": "dataset/generated/backtracker_10x10_seed3.txt",
-      "generated": false,
-      "gen_elapsed_us": 0.30,
-      "dead_end_rooms": 0,
-      "all_connected": false,
-      "is_acyclic": false,
+      "generated": true,
+      "gen_elapsed_us": 4.30,
+      "dead_end_rooms": 11,
+      "all_connected": true,
+      "is_acyclic": true,
       "solvers": {
-        "bfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "dfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "astar": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "greedy": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false}
+        "bfs": {"status": 0, "found": true, "path_length": 60, "expanded_count": 77, "elapsed_us": 2.90, "valid": true},
+        "dfs": {"status": 0, "found": true, "path_length": 60, "expanded_count": 121, "elapsed_us": 3.80, "valid": true}
       },
-      "shortest_distance": -1
+      "shortest_distance": 60
     }
     ,{
       "id": "backtracker_20x20_seed1",
@@ -63,18 +57,16 @@
       "generator_name": "随机回溯 (Backtracker)",
       "room_rows": 20, "room_cols": 20, "seed": 1,
       "file": "dataset/generated/backtracker_20x20_seed1.txt",
-      "generated": false,
-      "gen_elapsed_us": 0.40,
-      "dead_end_rooms": 0,
-      "all_connected": false,
-      "is_acyclic": false,
+      "generated": true,
+      "gen_elapsed_us": 14.40,
+      "dead_end_rooms": 42,
+      "all_connected": true,
+      "is_acyclic": true,
       "solvers": {
-        "bfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "dfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "astar": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "greedy": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false}
+        "bfs": {"status": 0, "found": true, "path_length": 188, "expanded_count": 243, "elapsed_us": 7.60, "valid": true},
+        "dfs": {"status": 0, "found": true, "path_length": 188, "expanded_count": 217, "elapsed_us": 5.40, "valid": true}
       },
-      "shortest_distance": -1
+      "shortest_distance": 188
     }
     ,{
       "id": "backtracker_20x20_seed2",
@@ -82,18 +74,16 @@
       "generator_name": "随机回溯 (Backtracker)",
       "room_rows": 20, "room_cols": 20, "seed": 2,
       "file": "dataset/generated/backtracker_20x20_seed2.txt",
-      "generated": false,
-      "gen_elapsed_us": 0.30,
-      "dead_end_rooms": 0,
-      "all_connected": false,
-      "is_acyclic": false,
+      "generated": true,
+      "gen_elapsed_us": 14.00,
+      "dead_end_rooms": 44,
+      "all_connected": true,
+      "is_acyclic": true,
       "solvers": {
-        "bfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "dfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "astar": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "greedy": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false}
+        "bfs": {"status": 0, "found": true, "path_length": 332, "expanded_count": 541, "elapsed_us": 14.10, "valid": true},
+        "dfs": {"status": 0, "found": true, "path_length": 332, "expanded_count": 705, "elapsed_us": 14.80, "valid": true}
       },
-      "shortest_distance": -1
+      "shortest_distance": 332
     }
     ,{
       "id": "backtracker_20x20_seed3",
@@ -101,18 +91,16 @@
       "generator_name": "随机回溯 (Backtracker)",
       "room_rows": 20, "room_cols": 20, "seed": 3,
       "file": "dataset/generated/backtracker_20x20_seed3.txt",
-      "generated": false,
-      "gen_elapsed_us": 0.50,
-      "dead_end_rooms": 0,
-      "all_connected": false,
-      "is_acyclic": false,
+      "generated": true,
+      "gen_elapsed_us": 14.30,
+      "dead_end_rooms": 40,
+      "all_connected": true,
+      "is_acyclic": true,
       "solvers": {
-        "bfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "dfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "astar": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "greedy": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false}
+        "bfs": {"status": 0, "found": true, "path_length": 264, "expanded_count": 393, "elapsed_us": 10.60, "valid": true},
+        "dfs": {"status": 0, "found": true, "path_length": 264, "expanded_count": 681, "elapsed_us": 14.70, "valid": true}
       },
-      "shortest_distance": -1
+      "shortest_distance": 264
     }
     ,{
       "id": "prim_10x10_seed1",
@@ -120,18 +108,16 @@
       "generator_name": "随机化 Prim (前沿边)",
       "room_rows": 10, "room_cols": 10, "seed": 1,
       "file": "dataset/generated/prim_10x10_seed1.txt",
-      "generated": false,
-      "gen_elapsed_us": 0.30,
-      "dead_end_rooms": 0,
-      "all_connected": false,
-      "is_acyclic": false,
+      "generated": true,
+      "gen_elapsed_us": 4.30,
+      "dead_end_rooms": 31,
+      "all_connected": true,
+      "is_acyclic": true,
       "solvers": {
-        "bfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "dfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "astar": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "greedy": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false}
+        "bfs": {"status": 0, "found": true, "path_length": 36, "expanded_count": 194, "elapsed_us": 5.70, "valid": true},
+        "dfs": {"status": 0, "found": true, "path_length": 36, "expanded_count": 103, "elapsed_us": 3.30, "valid": true}
       },
-      "shortest_distance": -1
+      "shortest_distance": 36
     }
     ,{
       "id": "prim_10x10_seed2",
@@ -139,18 +125,16 @@
       "generator_name": "随机化 Prim (前沿边)",
       "room_rows": 10, "room_cols": 10, "seed": 2,
       "file": "dataset/generated/prim_10x10_seed2.txt",
-      "generated": false,
-      "gen_elapsed_us": 0.30,
-      "dead_end_rooms": 0,
-      "all_connected": false,
-      "is_acyclic": false,
+      "generated": true,
+      "gen_elapsed_us": 4.50,
+      "dead_end_rooms": 26,
+      "all_connected": true,
+      "is_acyclic": true,
       "solvers": {
-        "bfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "dfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "astar": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "greedy": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false}
+        "bfs": {"status": 0, "found": true, "path_length": 40, "expanded_count": 199, "elapsed_us": 5.30, "valid": true},
+        "dfs": {"status": 0, "found": true, "path_length": 40, "expanded_count": 143, "elapsed_us": 3.70, "valid": true}
       },
-      "shortest_distance": -1
+      "shortest_distance": 40
     }
     ,{
       "id": "prim_10x10_seed3",
@@ -158,18 +142,16 @@
       "generator_name": "随机化 Prim (前沿边)",
       "room_rows": 10, "room_cols": 10, "seed": 3,
       "file": "dataset/generated/prim_10x10_seed3.txt",
-      "generated": false,
-      "gen_elapsed_us": 0.30,
-      "dead_end_rooms": 0,
-      "all_connected": false,
-      "is_acyclic": false,
+      "generated": true,
+      "gen_elapsed_us": 4.00,
+      "dead_end_rooms": 35,
+      "all_connected": true,
+      "is_acyclic": true,
       "solvers": {
-        "bfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "dfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "astar": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "greedy": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false}
+        "bfs": {"status": 0, "found": true, "path_length": 40, "expanded_count": 197, "elapsed_us": 7.50, "valid": true},
+        "dfs": {"status": 0, "found": true, "path_length": 40, "expanded_count": 123, "elapsed_us": 3.90, "valid": true}
       },
-      "shortest_distance": -1
+      "shortest_distance": 40
     }
     ,{
       "id": "prim_20x20_seed1",
@@ -177,18 +159,16 @@
       "generator_name": "随机化 Prim (前沿边)",
       "room_rows": 20, "room_cols": 20, "seed": 1,
       "file": "dataset/generated/prim_20x20_seed1.txt",
-      "generated": false,
-      "gen_elapsed_us": 0.50,
-      "dead_end_rooms": 0,
-      "all_connected": false,
-      "is_acyclic": false,
+      "generated": true,
+      "gen_elapsed_us": 13.70,
+      "dead_end_rooms": 128,
+      "all_connected": true,
+      "is_acyclic": true,
       "solvers": {
-        "bfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "dfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "astar": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "greedy": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false}
+        "bfs": {"status": 0, "found": true, "path_length": 84, "expanded_count": 792, "elapsed_us": 17.00, "valid": true},
+        "dfs": {"status": 0, "found": true, "path_length": 84, "expanded_count": 379, "elapsed_us": 8.40, "valid": true}
       },
-      "shortest_distance": -1
+      "shortest_distance": 84
     }
     ,{
       "id": "prim_20x20_seed2",
@@ -196,18 +176,16 @@
       "generator_name": "随机化 Prim (前沿边)",
       "room_rows": 20, "room_cols": 20, "seed": 2,
       "file": "dataset/generated/prim_20x20_seed2.txt",
-      "generated": false,
-      "gen_elapsed_us": 0.30,
-      "dead_end_rooms": 0,
-      "all_connected": false,
-      "is_acyclic": false,
+      "generated": true,
+      "gen_elapsed_us": 13.00,
+      "dead_end_rooms": 123,
+      "all_connected": true,
+      "is_acyclic": true,
       "solvers": {
-        "bfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "dfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "astar": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "greedy": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false}
+        "bfs": {"status": 0, "found": true, "path_length": 80, "expanded_count": 795, "elapsed_us": 17.70, "valid": true},
+        "dfs": {"status": 0, "found": true, "path_length": 80, "expanded_count": 467, "elapsed_us": 10.20, "valid": true}
       },
-      "shortest_distance": -1
+      "shortest_distance": 80
     }
     ,{
       "id": "prim_20x20_seed3",
@@ -215,18 +193,16 @@
       "generator_name": "随机化 Prim (前沿边)",
       "room_rows": 20, "room_cols": 20, "seed": 3,
       "file": "dataset/generated/prim_20x20_seed3.txt",
-      "generated": false,
-      "gen_elapsed_us": 0.40,
-      "dead_end_rooms": 0,
-      "all_connected": false,
-      "is_acyclic": false,
+      "generated": true,
+      "gen_elapsed_us": 12.50,
+      "dead_end_rooms": 121,
+      "all_connected": true,
+      "is_acyclic": true,
       "solvers": {
-        "bfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "dfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "astar": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false},
-        "greedy": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.00, "valid": false}
+        "bfs": {"status": 0, "found": true, "path_length": 84, "expanded_count": 799, "elapsed_us": 15.00, "valid": true},
+        "dfs": {"status": 0, "found": true, "path_length": 84, "expanded_count": 417, "elapsed_us": 8.30, "valid": true}
       },
-      "shortest_distance": -1
+      "shortest_distance": 84
     }
   ],
   "special_maps": [
@@ -235,10 +211,8 @@
       "file": "dataset/examples/official_loop_5x7.txt",
       "height": 5, "width": 7,
       "solvers": {
-        "bfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.10, "valid": false},
-        "dfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.30, "valid": false},
-        "astar": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.20, "valid": false},
-        "greedy": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.20, "valid": false}
+        "bfs": {"status": 0, "found": true, "path_length": 2, "expanded_count": 5, "elapsed_us": 0.60, "valid": true},
+        "dfs": {"status": 0, "found": true, "path_length": 10, "expanded_count": 11, "elapsed_us": 0.80, "valid": true}
       }
     }
     ,{
@@ -246,10 +220,8 @@
       "file": "dataset/examples/official_unreachable_5x5.txt",
       "height": 5, "width": 5,
       "solvers": {
-        "bfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.10, "valid": false},
-        "dfs": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.20, "valid": false},
-        "astar": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.10, "valid": false},
-        "greedy": {"status": -1, "found": false, "path_length": -1, "expanded_count": 0, "elapsed_us": 0.20, "valid": false}
+        "bfs": {"status": 1, "found": false, "path_length": -1, "expanded_count": 1, "elapsed_us": 0.40, "valid": false},
+        "dfs": {"status": 1, "found": false, "path_length": -1, "expanded_count": 1, "elapsed_us": 0.40, "valid": false}
       }
     }
   ]

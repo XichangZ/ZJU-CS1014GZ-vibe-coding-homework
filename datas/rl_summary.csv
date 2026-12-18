@@ -1,0 +1,13 @@
+﻿实验分组,实验标签,地图,算法模式,alpha,gamma,退火策略,成功率,路径长度均值,路径长度标准差,平均收敛回合,末50回合成功率,平均训练耗时(ms)
+algo_comparison,Q_LEARNING @ 5x7有环图,official_loop_5x7.txt,q_learning,0.25,0.96,exponential,1.0,2,0.0,40,1.0,1.61
+algo_comparison,Q_LEARNING @ backtracker_10x10_seed1,backtracker_10x10_seed1.txt,q_learning,0.25,0.96,exponential,1.0,56,0.0,106.7,1.0,74.27
+algo_comparison,SARSA @ 5x7有环图,official_loop_5x7.txt,sarsa,0.25,0.96,exponential,1.0,2,0.0,40,1.0,1.72
+algo_comparison,SARSA @ backtracker_10x10_seed1,backtracker_10x10_seed1.txt,sarsa,0.25,0.96,exponential,0.3333,56,0.0,160,0.3533,253.22
+alpha_ablation,α = 0.05,backtracker_10x10_seed1.txt,q_learning,0.05,0.96,exponential,0.0,-1,0.0,,1.0,91.88
+alpha_ablation,α = 0.25,backtracker_10x10_seed1.txt,q_learning,0.25,0.96,exponential,1.0,56,0.0,106.7,1.0,65.79
+alpha_ablation,α = 0.50,backtracker_10x10_seed1.txt,q_learning,0.5,0.96,exponential,1.0,56,0.0,73.3,1.0,64.22
+gamma_schedule_ablation,γ=0.85 (exponential),backtracker_10x10_seed1.txt,q_learning,0.25,0.85,exponential,1.0,56,0.0,66.7,1.0,63.29
+gamma_schedule_ablation,γ=0.96 (exponential),backtracker_10x10_seed1.txt,q_learning,0.25,0.96,exponential,1.0,56,0.0,106.7,1.0,65.22
+gamma_schedule_ablation,γ=0.99 (exponential),backtracker_10x10_seed1.txt,q_learning,0.25,0.99,exponential,1.0,56,0.0,133.3,1.0,65.62
+gamma_schedule_ablation,γ=0.96 (linear),backtracker_10x10_seed1.txt,q_learning,0.25,0.96,linear,1.0,56,0.0,113.3,1.0,89.7
+safety_verification,不可达图截断检验 (5x5),official_unreachable_5x5.txt,q_learning,0.25,0.95,exponential,0.0,-1,0.0,,0.0,8.16

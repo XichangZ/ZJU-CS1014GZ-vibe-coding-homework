@@ -90,7 +90,7 @@ static double json_get_double(const char *json, const char *key, double default_
 }
 
 static char *read_entire_file(const char *path, size_t *out_len) {
-    FILE *fp = fopen(path, "rb");
+    FILE *fp = maze_fopen_utf8(path, "rb");
     if (!fp) return NULL;
     fseek(fp, 0, SEEK_END);
     long sz = ftell(fp);
@@ -153,7 +153,7 @@ bool run_c_benchmark_suite(const char *project_root, char *summary_msg, int msg_
     GenAlgoType gens[2] = { GEN_ALGO_BACKTRACKER, GEN_ALGO_PRIM };
     int sizes[2] = { 10, 20 };
     uint32_t seeds[3] = { 1, 2, 3 };
-    SolveAlgoType solvers[4] = { SOLVE_ALGO_BFS, SOLVE_ALGO_DFS, SOLVE_ALGO_ASTAR, SOLVE_ALGO_GREEDY };
+    SolveAlgoType solvers[2] = { SOLVE_ALGO_BFS, SOLVE_ALGO_DFS };
 
     SearchTrace *trace = (SearchTrace *)calloc(1, sizeof(SearchTrace));
     if (!trace) {
@@ -205,7 +205,7 @@ bool run_c_benchmark_suite(const char *project_root, char *summary_msg, int msg_
                 fprintf(fp, "      \"is_acyclic\": %s,\n", topo.is_acyclic_tree ? "true" : "false");
                 fprintf(fp, "      \"solvers\": {\n");
 
-                for (int ai = 0; ai < 4; ++ai) {
+                for (int ai = 0; ai < 2; ++ai) {
                     if (gst == GEN_OK) {
                         run_c_solver(solvers[ai], &m, trace);
                         if (solvers[ai] == SOLVE_ALGO_BFS && trace->status == SEARCH_FOUND) {
@@ -222,7 +222,7 @@ bool run_c_benchmark_suite(const char *project_root, char *summary_msg, int msg_
                             trace->expanded_count,
                             trace->elapsed_us,
                             trace->path_valid ? "true" : "false",
-                            (ai < 3 ? "," : ""));
+                            (ai < 1 ? "," : ""));
                 }
 
                 fprintf(fp, "      },\n");
@@ -263,7 +263,7 @@ bool run_c_benchmark_suite(const char *project_root, char *summary_msg, int msg_
         fprintf(fp, "      \"file\": \"%s\",\n", special_files[si]);
         fprintf(fp, "      \"height\": %d, \"width\": %d,\n", sm.height, sm.width);
         fprintf(fp, "      \"solvers\": {\n");
-        for (int ai = 0; ai < 4; ++ai) {
+        for (int ai = 0; ai < 2; ++ai) {
             run_c_solver(solvers[ai], &sm, trace);
             fprintf(fp, "        \"%s\": {\"status\": %d, \"found\": %s, \"path_length\": %d, \"expanded_count\": %d, \"elapsed_us\": %.2f, \"valid\": %s}%s\n",
                     solver_slug(solvers[ai]),
@@ -273,7 +273,7 @@ bool run_c_benchmark_suite(const char *project_root, char *summary_msg, int msg_
                     trace->expanded_count,
                     trace->elapsed_us,
                     trace->path_valid ? "true" : "false",
-                    (ai < 3 ? "," : ""));
+                    (ai < 1 ? "," : ""));
         }
         fprintf(fp, "      }\n    }\n");
         sp_written++;
@@ -382,12 +382,9 @@ static void handle_api_status(SOCKET client, char *resp_buf) {
 
     bool gen_bt = is_generator_implemented(GEN_ALGO_BACKTRACKER);
     bool gen_pr = is_generator_implemented(GEN_ALGO_PRIM);
-    bool gen_ex = is_generator_implemented(GEN_ALGO_KRUSKAL_EXT);
 
     bool sol_bfs = is_solver_implemented(SOLVE_ALGO_BFS);
     bool sol_dfs = is_solver_implemented(SOLVE_ALGO_DFS);
-    bool sol_ast = is_solver_implemented(SOLVE_ALGO_ASTAR);
-    bool sol_grd = is_solver_implemented(SOLVE_ALGO_GREEDY);
     bool sol_rl  = check_python_rl_implemented(g_project_root);
 
     char esc_label[256];
@@ -399,24 +396,18 @@ static void handle_api_status(SOCKET client, char *resp_buf) {
         "\"algorithms\":{"
         "\"generators\":{"
         "\"backtracker\":{\"name\":\"随机回溯 (Backtracker)\",\"required\":true,\"implemented\":%s,\"file\":\"code/c_core/maze_gen.c\"},"
-        "\"prim\":{\"name\":\"随机化 Prim (前沿边)\",\"required\":true,\"implemented\":%s,\"file\":\"code/c_core/maze_gen.c\"},"
-        "\"custom_ext\":{\"name\":\"拓展生成器 (Kruskal/自选)\",\"required\":false,\"implemented\":%s,\"file\":\"code/c_core/maze_gen.c\"}"
+        "\"prim\":{\"name\":\"随机化 Prim (前沿边)\",\"required\":true,\"implemented\":%s,\"file\":\"code/c_core/maze_gen.c\"}"
         "},"
         "\"solvers\":{"
         "\"bfs\":{\"name\":\"BFS 广度优先搜索\",\"lang\":\"C\",\"required\":true,\"implemented\":%s,\"file\":\"code/c_core/maze_solve.c\"},"
         "\"dfs\":{\"name\":\"DFS 深度优先搜索\",\"lang\":\"C\",\"required\":true,\"implemented\":%s,\"file\":\"code/c_core/maze_solve.c\"},"
-        "\"astar\":{\"name\":\"A* 启发式搜索\",\"lang\":\"C\",\"required\":false,\"implemented\":%s,\"file\":\"code/c_core/maze_solve.c\"},"
-        "\"greedy\":{\"name\":\"Greedy 贪心最佳优先\",\"lang\":\"C\",\"required\":false,\"implemented\":%s,\"file\":\"code/c_core/maze_solve.c\"},"
         "\"rl\":{\"name\":\"强化学习智能体 (Q-Learning/SARSA)\",\"lang\":\"Python\",\"required\":true,\"implemented\":%s,\"file\":\"code/rl/rl_agent.py\"}"
         "}},\"maps\":[",
         esc_label,
         gen_bt ? "true" : "false",
         gen_pr ? "true" : "false",
-        gen_ex ? "true" : "false",
         sol_bfs ? "true" : "false",
         sol_dfs ? "true" : "false",
-        sol_ast ? "true" : "false",
-        sol_grd ? "true" : "false",
         sol_rl  ? "true" : "false");
 
     bool first = true;
@@ -441,6 +432,10 @@ static void handle_api_generate(SOCKET client, const char *body, char *resp_buf)
     GenAlgoType algo = GEN_ALGO_BACKTRACKER;
     if (!parse_generator_slug(algo_str, &algo)) {
         send_json(client, 400, "{\"ok\":false,\"error\":\"未知生成策略标识\"}");
+        return;
+    }
+    if (algo == GEN_ALGO_KRUSKAL_EXT) {
+        send_json(client, 200, "{\"ok\":false,\"error\":\"该选做算法已关闭\"}");
         return;
     }
 
@@ -579,6 +574,10 @@ static void handle_api_solve_c(SOCKET client, const char *body, char *resp_buf) 
         send_json(client, 200, "{\"ok\":false,\"error\":\"未知的 C 寻路算法标识\"}");
         return;
     }
+    if (algo == SOLVE_ALGO_ASTAR || algo == SOLVE_ALGO_GREEDY) {
+        send_json(client, 200, "{\"ok\":false,\"error\":\"该选做算法已关闭\"}");
+        return;
+    }
 
     SearchTrace *trace = (SearchTrace *)calloc(1, sizeof(SearchTrace));
     if (!trace) {
@@ -670,13 +669,18 @@ static void handle_api_run_experiments(SOCKET client, const char *body, char *re
 }
 
 static void handle_api_report(SOCKET client, char *resp_buf) {
-    char md_path[1024], c_bench_path[1024], rl_exp_path[1024], full_bench_path[1024];
+    char md_path[1024], md_root_path[1024], md_tbl_path[1024];
+    char c_bench_path[1024], rl_exp_path[1024], full_bench_path[1024];
     snprintf(md_path, sizeof(md_path), "%s/report/实验报告.md", g_project_root);
+    snprintf(md_root_path, sizeof(md_root_path), "%s/实验报告.md", g_project_root);
+    snprintf(md_tbl_path, sizeof(md_tbl_path), "%s/datas/experiment_tables.md", g_project_root);
     snprintf(c_bench_path, sizeof(c_bench_path), "%s/datas/c_benchmark_results.json", g_project_root);
     snprintf(full_bench_path, sizeof(full_bench_path), "%s/datas/benchmark_results.json", g_project_root);
     snprintf(rl_exp_path, sizeof(rl_exp_path), "%s/datas/rl_experiments.json", g_project_root);
 
     char *md_raw = read_entire_file(md_path, NULL);
+    if (!md_raw) md_raw = read_entire_file(md_root_path, NULL);
+    if (!md_raw) md_raw = read_entire_file(md_tbl_path, NULL);
     char *bench_raw = read_entire_file(full_bench_path, NULL);
     if (!bench_raw) bench_raw = read_entire_file(c_bench_path, NULL);
     char *rl_raw = read_entire_file(rl_exp_path, NULL);

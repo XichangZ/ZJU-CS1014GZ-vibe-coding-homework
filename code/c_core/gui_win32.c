@@ -56,55 +56,55 @@ typedef struct {
 } ThemePalette;
 
 static const ThemePalette THEME_DARK = {
-    RGB(10, 14, 24),     /* bg_base */
-    RGB(15, 22, 36),     /* bg_topbar */
-    RGB(19, 27, 44),     /* bg_card */
-    RGB(27, 38, 61),     /* bg_card_alt */
-    RGB(12, 18, 31),     /* bg_input */
-    RGB(45, 59, 86),     /* border_subtle */
+    RGB(10, 12, 17),     /* bg_base - Obsidian Studio */
+    RGB(14, 17, 23),     /* bg_topbar */
+    RGB(18, 22, 30),     /* bg_card */
+    RGB(25, 30, 41),     /* bg_card_alt */
+    RGB(12, 15, 21),     /* bg_input */
+    RGB(38, 45, 61),     /* border_subtle */
     RGB(99, 102, 241),   /* border_accent */
     RGB(241, 245, 249),  /* text_primary */
     RGB(148, 163, 184),  /* text_secondary */
     RGB(100, 116, 139),  /* text_muted */
 
     RGB(99, 102, 241),   /* accent_indigo */
-    RGB(121, 124, 248),  /* accent_indigo_hover */
-    RGB(6, 182, 212),    /* accent_cyan */
+    RGB(124, 127, 248),  /* accent_indigo_hover */
+    RGB(20, 184, 166),   /* accent_cyan */
     RGB(16, 185, 129),   /* accent_emerald */
     RGB(245, 158, 11),   /* accent_amber */
     RGB(244, 63, 94),    /* accent_rose */
-    RGB(168, 85, 247),   /* accent_violet */
+    RGB(139, 92, 246),   /* accent_violet */
 
-    RGB(9, 14, 26),      /* maze_canvas_bg */
-    RGB(33, 46, 70),     /* maze_wall */
-    RGB(52, 70, 102),    /* maze_wall_hi */
-    RGB(14, 21, 36),     /* maze_road */
-    RGB(25, 36, 56)      /* maze_grid */
+    RGB(9, 12, 18),      /* maze_canvas_bg */
+    RGB(30, 38, 54),     /* maze_wall */
+    RGB(44, 55, 76),     /* maze_wall_hi */
+    RGB(13, 17, 26),     /* maze_road */
+    RGB(24, 31, 46)      /* maze_grid */
 };
 
 static const ThemePalette THEME_LIGHT = {
-    RGB(241, 245, 249),  /* bg_base */
+    RGB(246, 248, 251),  /* bg_base - Swiss Paper */
     RGB(255, 255, 255),  /* bg_topbar */
     RGB(255, 255, 255),  /* bg_card */
     RGB(241, 245, 249),  /* bg_card_alt */
     RGB(248, 250, 252),  /* bg_input */
-    RGB(203, 213, 225),  /* border_subtle */
+    RGB(223, 230, 239),  /* border_subtle */
     RGB(79, 70, 229),    /* border_accent */
     RGB(15, 23, 42),     /* text_primary */
     RGB(71, 85, 105),    /* text_secondary */
-    RGB(100, 116, 139),  /* text_muted */
+    RGB(115, 130, 150),  /* text_muted */
 
     RGB(79, 70, 229),    /* accent_indigo */
     RGB(99, 90, 242),    /* accent_indigo_hover */
-    RGB(8, 145, 178),    /* accent_cyan */
+    RGB(13, 148, 136),   /* accent_cyan */
     RGB(5, 150, 105),    /* accent_emerald */
     RGB(217, 119, 6),    /* accent_amber */
     RGB(225, 29, 72),    /* accent_rose */
-    RGB(147, 51, 234),   /* accent_violet */
+    RGB(124, 58, 237),   /* accent_violet */
 
-    RGB(226, 232, 240),  /* maze_canvas_bg */
-    RGB(51, 65, 85),     /* maze_wall */
-    RGB(71, 85, 105),    /* maze_wall_hi */
+    RGB(236, 240, 246),  /* maze_canvas_bg */
+    RGB(45, 55, 72),     /* maze_wall */
+    RGB(66, 79, 102),    /* maze_wall_hi */
     RGB(255, 255, 255),  /* maze_road */
     RGB(226, 232, 240)   /* maze_grid */
 };
@@ -120,11 +120,9 @@ typedef enum {
 } StudioView;
 
 typedef enum {
-    ARENA_SOLVER_BFS    = 0,
-    ARENA_SOLVER_DFS    = 1,
-    ARENA_SOLVER_ASTAR  = 2,
-    ARENA_SOLVER_GREEDY = 3,
-    ARENA_SOLVER_RL     = 4
+    ARENA_SOLVER_BFS = 0,
+    ARENA_SOLVER_DFS = 1,
+    ARENA_SOLVER_RL  = 2
 } ArenaSolverTab;
 
 enum {
@@ -215,8 +213,8 @@ typedef struct {
     bool tree_ok;
     int dead_ends;
     int shortest_dist;
-    int len[5];  /* bfs, dfs, astar, greedy, rl (-1=无路, -2=待实现) */
-    int exp[5];
+    int len[3];  /* bfs, dfs, rl (-1=无路, -2=待实现) */
+    int exp[3];
 } BenchRow;
 
 /* ============================================================================
@@ -237,10 +235,18 @@ static struct {
     HFONT font_small;
     HFONT font_mono;
     HFONT font_kpi;
+    HFONT font_rep_h1;
+    HFONT font_rep_h2;
+    HFONT font_rep_h3;
+    HFONT font_rep_body;
+    HFONT font_rep_bold;
+    HFONT font_rep_table;
+    HFONT font_rep_tbl_hdr;
+    HFONT font_rep_mono;
 
     /* 模块实现探测缓存 */
-    bool gen_impl[3];
-    bool sol_impl[5]; /* 0..3 C, 4 Python RL */
+    bool gen_impl[2];
+    bool sol_impl[3]; /* 0: BFS, 1: DFS, 2: Python RL */
 
     /* 当前迷宫与拓扑 */
     Maze maze;
@@ -259,7 +265,7 @@ static struct {
     int current_step;
     bool is_playing;
     int steps_per_sec;
-    SameMazeSnap same_maze[5];
+    SameMazeSnap same_maze[3];
 
     /* 迷宫画布几何与悬停坐标 */
     RECT maze_canvas_rc;
@@ -300,6 +306,7 @@ static struct {
 
     /* 实验报告展示中心数据 */
     char *report_raw;
+    char report_source[128];
     int report_scroll_y;
     int report_content_h;
     RECT report_view_rc;
@@ -357,6 +364,18 @@ static void draw_round_box(HDC hdc, RECT rc, int radius, COLORREF fill, COLORREF
     HGDIOBJ old_br = SelectObject(hdc, br);
     HGDIOBJ old_pen = SelectObject(hdc, pen);
     RoundRect(hdc, rc.left, rc.top, rc.right, rc.bottom, radius, radius);
+    SelectObject(hdc, old_br);
+    SelectObject(hdc, old_pen);
+    DeleteObject(br);
+    DeleteObject(pen);
+}
+
+static void draw_accent_dot(HDC hdc, int cx, int cy, int r, COLORREF fill, COLORREF border) {
+    HBRUSH br = CreateSolidBrush(fill);
+    HPEN pen = CreatePen(PS_SOLID, 1, border);
+    HGDIOBJ old_br = SelectObject(hdc, br);
+    HGDIOBJ old_pen = SelectObject(hdc, pen);
+    Ellipse(hdc, cx - r, cy - r, cx + r, cy + r);
     SelectObject(hdc, old_br);
     SelectObject(hdc, old_pen);
     DeleteObject(br);
@@ -503,7 +522,7 @@ static void apply_dwm_titlebar_theme(HWND hwnd, bool dark) {
  * 5. 文件读取与轻量级 JSON 提取（用于读取 Python RL 结果与实验基准结果）
  * ============================================================================ */
 static char *load_text_file(const char *path) {
-    FILE *fp = fopen(path, "rb");
+    FILE *fp = maze_fopen_utf8(path, "rb");
     if (!fp) return NULL;
     fseek(fp, 0, SEEK_END);
     long sz = ftell(fp);
@@ -616,17 +635,14 @@ static int run_python_script_silent(const char *args) {
 static void probe_all_implementations(void) {
     G.gen_impl[0] = is_generator_implemented(GEN_ALGO_BACKTRACKER);
     G.gen_impl[1] = is_generator_implemented(GEN_ALGO_PRIM);
-    G.gen_impl[2] = is_generator_implemented(GEN_ALGO_KRUSKAL_EXT);
 
     G.sol_impl[0] = is_solver_implemented(SOLVE_ALGO_BFS);
     G.sol_impl[1] = is_solver_implemented(SOLVE_ALGO_DFS);
-    G.sol_impl[2] = is_solver_implemented(SOLVE_ALGO_ASTAR);
-    G.sol_impl[3] = is_solver_implemented(SOLVE_ALGO_GREEDY);
 
     char rl_path[1024];
     snprintf(rl_path, sizeof(rl_path), "%s/code/rl/rl_agent.py", G.project_root);
     char *rl_src = load_text_file(rl_path);
-    G.sol_impl[4] = (rl_src && strstr(rl_src, "IS_RL_IMPLEMENTED = True") != NULL);
+    G.sol_impl[2] = (rl_src && strstr(rl_src, "IS_RL_IMPLEMENTED = True") != NULL);
     if (rl_src) free(rl_src);
 }
 
@@ -667,32 +683,36 @@ static void select_solver_tab(ArenaSolverTab tab) {
 }
 
 static void reload_report_and_bench_files(void) {
-    /* 1. 加载实验报告 Markdown（若 datas/experiment_tables.md 已生成实验表，一并附在底部预览） */
+    /* 1. 加载总实验报告（按优先级依次探测工作区 report/、提交包根目录、自动实验汇总表） */
     if (G.report_raw) {
         free(G.report_raw);
         G.report_raw = NULL;
     }
-    char rep_path[1024], tbl_path[1024];
-    snprintf(rep_path, sizeof(rep_path), "%s/report/实验报告.md", G.project_root);
-    snprintf(tbl_path, sizeof(tbl_path), "%s/datas/experiment_tables.md", G.project_root);
+    G.report_source[0] = '\0';
 
-    char *rep_txt = load_text_file(rep_path);
-    char *tbl_txt = load_text_file(tbl_path);
-    size_t l1 = rep_txt ? strlen(rep_txt) : 0;
-    size_t l2 = tbl_txt ? strlen(tbl_txt) : 0;
+    char p1[1024], p2[1024], p3[1024];
+    snprintf(p1, sizeof(p1), "%s/report/实验报告.md", G.project_root);
+    snprintf(p2, sizeof(p2), "%s/实验报告.md", G.project_root);
+    snprintf(p3, sizeof(p3), "%s/datas/experiment_tables.md", G.project_root);
 
-    G.report_raw = (char *)malloc(l1 + l2 + 128);
-    if (G.report_raw) {
-        if (rep_txt && tbl_txt) {
-            snprintf(G.report_raw, l1 + l2 + 128, "%s\n\n---\n\n%s", rep_txt, tbl_txt);
-        } else if (rep_txt) {
-            strcpy(G.report_raw, rep_txt);
-        } else {
-            strcpy(G.report_raw, "# 实验报告未找到\n请检查 report/实验报告.md 文件。");
-        }
+    char *rep_txt = load_text_file(p1);
+    if (rep_txt) {
+        snprintf(G.report_source, sizeof(G.report_source), "已载入 · report/实验报告.md");
+    } else if ((rep_txt = load_text_file(p2)) != NULL) {
+        snprintf(G.report_source, sizeof(G.report_source), "已载入 · 实验报告.md");
+    } else if ((rep_txt = load_text_file(p3)) != NULL) {
+        snprintf(G.report_source, sizeof(G.report_source), "已载入 · datas/experiment_tables.md");
     }
-    if (rep_txt) free(rep_txt);
-    if (tbl_txt) free(tbl_txt);
+
+    if (rep_txt) {
+        G.report_raw = rep_txt;
+    } else {
+        G.report_raw = (char *)malloc(256);
+        if (G.report_raw) {
+            strcpy(G.report_raw, "# 实验报告未找到\n请检查 report/实验报告.md 或 datas/experiment_tables.md 文件。");
+        }
+        snprintf(G.report_source, sizeof(G.report_source), "未找到报告文件");
+    }
 
     /* 2. 解析 datas/benchmark_results.json 或 datas/c_benchmark_results.json 供实验控制台图表使用 */
     G.bench_row_cnt = 0;
@@ -705,7 +725,7 @@ static void reload_report_and_bench_files(void) {
     }
     if (!bjson) return;
 
-    const char *sol_keys[5] = { "bfs", "dfs", "astar", "greedy", "rl" };
+    const char *sol_keys[3] = { "bfs", "dfs", "rl" };
     const char *p = bjson;
     while (G.bench_row_cnt < 20 && (p = strstr(p, "\"solvers\"")) != NULL) {
         /* 向前找到所属对象的 '{'，向后找到配对块结尾 */
@@ -744,7 +764,7 @@ static void reload_report_and_bench_files(void) {
             parse_json_str_in(obj_start, p, "label", row->label, sizeof(row->label));
         }
 
-        for (int k = 0; k < 5; ++k) {
+        for (int k = 0; k < 3; ++k) {
             const char *sk = find_json_field(p, limit, sol_keys[k]);
             if (!sk) {
                 row->len[k] = -2;
@@ -763,6 +783,12 @@ static void reload_report_and_bench_files(void) {
 
         G.bench_row_cnt++;
         p += 9;
+    }
+
+    if (G.bench_row_cnt > 0 && G.exp_banner[0] == '\0') {
+        snprintf(G.exp_banner, sizeof(G.exp_banner),
+                 "✓ 已导入实测基准数据（%d 组对照）与完整总实验报告（%s），可直接载入回放或查阅报告",
+                 G.bench_row_cnt, G.report_source[0] ? G.report_source : "就绪");
     }
 
     free(bjson);
@@ -981,188 +1007,201 @@ static DWORD WINAPI batch_exp_worker_thread(LPVOID param) {
 /* 顶部全局导航栏 */
 static void paint_topbar(HDC hdc, int W) {
     const ThemePalette *T = theme();
-    RECT bar = { 0, 0, W, 62 };
+    RECT bar = { 0, 0, W, 58 };
     fill_solid(hdc, bar, T->bg_topbar);
-    RECT line = { 0, 61, W, 62 };
+    RECT line = { 0, 57, W, 58 };
     fill_solid(hdc, line, T->border_subtle);
 
-    /* 左侧品牌标识 */
-    RECT icon_rc = { 22, 13, 58, 49 };
-    draw_round_box(hdc, icon_rc, 10, T->accent_indigo, T->accent_cyan, 1);
-    draw_text_utf8(hdc, "◈", icon_rc, DT_CENTER | DT_VCENTER | DT_SINGLELINE, G.font_h2, RGB(255,255,255));
+    /* 左侧极简品牌标识 */
+    RECT icon_rc = { 22, 12, 54, 44 };
+    draw_round_box(hdc, icon_rc, 9, T->accent_indigo, T->accent_indigo, 1);
+    draw_text_utf8(hdc, "M", icon_rc, DT_CENTER | DT_VCENTER | DT_SINGLELINE, G.font_h3, RGB(255,255,255));
     register_hotspot(CMD_NAV_HUB, icon_rc, true);
 
-    RECT title_rc = { 68, 10, 390, 34 };
+    RECT title_rc = { 64, 10, 320, 31 };
     draw_text_utf8(hdc, "MazeLab Studio", title_rc, DT_LEFT | DT_VCENTER | DT_SINGLELINE, G.font_h3, T->text_primary);
-    RECT sub_rc = { 68, 33, 410, 52 };
-    draw_text_utf8(hdc, "原生 C11 图形引擎 × Python 强化学习实验平台", sub_rc, DT_LEFT | DT_VCENTER | DT_SINGLELINE, G.font_small, T->text_secondary);
+    RECT sub_rc = { 64, 31, 320, 48 };
+    draw_text_utf8(hdc, "C11 Core Engine · Python RL", sub_rc, DT_LEFT | DT_VCENTER | DT_SINGLELINE, G.font_small, T->text_muted);
 
-    /* 中央四大视图胶囊导航 */
-    int nav_w = 540;
+    /* 中央四大视图极简分段胶囊导航 */
+    int item_w = 112;
+    int item_gap = 6;
+    int nav_w = item_w * 4 + item_gap * 3 + 12;
     int nav_x = (W - nav_w) / 2;
-    if (nav_x < 415) nav_x = 415;
-    const char *nav_labels[4] = { "⌂ 总控大厅", "◈ 算法探路展厅", "⚗ 实验控制台", "▤ 总实验报告展示" };
+    if (nav_x < 330) nav_x = 330;
+
+    RECT nav_shell = { nav_x, 11, nav_x + nav_w, 47 };
+    draw_round_box(hdc, nav_shell, 18, T->bg_input, T->border_subtle, 1);
+
+    const char *nav_labels[4] = { "总控大厅", "算法舞台", "实验中心", "实验报告" };
     int nav_cmds[4] = { CMD_NAV_HUB, CMD_NAV_ARENA, CMD_NAV_EXP, CMD_NAV_REPORT };
-    int item_w = 130;
     for (int i = 0; i < 4; ++i) {
-        RECT nrc = { nav_x + i * (item_w + 6), 14, nav_x + i * (item_w + 6) + item_w, 48 };
+        RECT nrc = { nav_x + 6 + i * (item_w + item_gap), 15,
+                     nav_x + 6 + i * (item_w + item_gap) + item_w, 43 };
         draw_ui_button(hdc, nav_cmds[i], nrc, nav_labels[i], BTN_STYLE_NAV_PILL, (int)G.view == i, true);
     }
 
-    /* 右侧就绪统计与主题切换 */
+    /* 右侧就绪状态徽章与主题切换 */
     int ready_cnt = 0;
-    for (int i = 0; i < 3; ++i) if (G.gen_impl[i]) ready_cnt++;
-    for (int i = 0; i < 5; ++i) if (G.sol_impl[i]) ready_cnt++;
+    for (int i = 0; i < 2; ++i) if (G.gen_impl[i]) ready_cnt++;
+    for (int i = 0; i < 3; ++i) if (G.sol_impl[i]) ready_cnt++;
 
     char ready_str[64];
-    snprintf(ready_str, sizeof(ready_str), "模块就绪 %d / 8", ready_cnt);
-    RECT badge_rc = { W - 260, 17, W - 150, 45 };
-    draw_round_box(hdc, badge_rc, 14, T->bg_card_alt, ready_cnt > 0 ? T->accent_emerald : T->border_subtle, 1);
-    draw_text_utf8(hdc, ready_str, badge_rc, DT_CENTER | DT_VCENTER | DT_SINGLELINE, G.font_small,
-                   ready_cnt > 0 ? T->accent_emerald : T->text_secondary);
+    snprintf(ready_str, sizeof(ready_str), "  %d / 5 就绪", ready_cnt);
+    RECT badge_rc = { W - 262, 15, W - 156, 43 };
+    COLORREF st_col = (ready_cnt == 5) ? T->accent_emerald : T->accent_amber;
+    draw_round_box(hdc, badge_rc, 14, T->bg_card_alt, T->border_subtle, 1);
+    draw_accent_dot(hdc, badge_rc.left + 16, (badge_rc.top + badge_rc.bottom) / 2, 4, st_col, st_col);
+    draw_text_utf8(hdc, ready_str, (RECT){ badge_rc.left + 20, badge_rc.top, badge_rc.right - 8, badge_rc.bottom },
+                   DT_CENTER | DT_VCENTER | DT_SINGLELINE, G.font_small, st_col);
 
-    RECT sync_rc = { W - 142, 15, W - 86, 47 };
-    draw_ui_button(hdc, CMD_REFRESH_STATUS, sync_rc, "↻ 同步", BTN_STYLE_CARD_GHOST, false, true);
+    RECT sync_rc = { W - 148, 14, W - 88, 44 };
+    draw_ui_button(hdc, CMD_REFRESH_STATUS, sync_rc, "↻ 刷新", BTN_STYLE_CARD_GHOST, false, true);
 
-    RECT theme_rc = { W - 78, 15, W - 20, 47 };
-    draw_ui_button(hdc, CMD_TOGGLE_THEME, theme_rc, G.dark_mode ? "☀ 浅色" : "🌙 暗夜", BTN_STYLE_CARD_GHOST, false, true);
+    RECT theme_rc = { W - 80, 14, W - 20, 44 };
+    draw_ui_button(hdc, CMD_TOGGLE_THEME, theme_rc, G.dark_mode ? "浅色" : "暗夜", BTN_STYLE_CARD_GHOST, false, true);
 }
 
-/* 视图 1：总控大厅 (串联全部探路展示与总实验报告的总界面) */
+/* 视图 1：总控大厅 (极简 2x2 工作室门户) */
 static void paint_view_hub(HDC hdc, int W, int H) {
     const ThemePalette *T = theme();
-    int pad = 26;
+    int pad = 28;
     int content_w = W - pad * 2;
 
-    /* 1. 顶部英雄横幅大卡 */
-    RECT hero = { pad, 80, W - pad, 244 };
-    draw_round_box(hdc, hero, 16, T->bg_card, T->border_accent, 1);
+    /* 1. 顶部主横幅卡片 */
+    RECT hero = { pad, 76, W - pad, 234 };
+    draw_round_box(hdc, hero, 14, T->bg_card, T->border_subtle, 1);
+    fill_solid(hdc, (RECT){ hero.left + 1, hero.top + 14, hero.left + 4, hero.bottom - 14 }, T->accent_indigo);
 
-    draw_pill_tag(hdc, hero.left + 24, hero.top + 18,
-                  "ZJU PROGRAMMING PROJECT · 零外部依赖原生桌面架构",
-                  blend_rgb(T->bg_card, T->accent_cyan, 0.20), T->accent_cyan, NULL);
+    draw_pill_tag(hdc, hero.left + 26, hero.top + 18,
+                  "ZJU C PROGRAMMING · MAZELAB STUDIO",
+                  blend_rgb(T->bg_card, T->accent_indigo, 0.16), T->accent_indigo, NULL);
 
-    RECT ht = { hero.left + 24, hero.top + 48, hero.right - 360, hero.top + 84 };
-    draw_text_utf8(hdc, "迷宫生成与多策略智能寻路总控界面", ht, DT_LEFT | DT_VCENTER | DT_SINGLELINE, G.font_hero, T->text_primary);
+    RECT ht = { hero.left + 26, hero.top + 48, hero.right - 356, hero.top + 82 };
+    draw_text_utf8(hdc, "迷宫生成与多策略智能寻路工作台", ht, DT_LEFT | DT_VCENTER | DT_SINGLELINE, G.font_hero, T->text_primary);
 
-    RECT hd = { hero.left + 24, hero.top + 86, hero.right - 350, hero.top + 114 };
-    draw_text_utf8(hdc, "经典迷宫生成与搜索（回溯 / Prim / BFS / DFS / A* / Greedy）由 C 语言实现；强化学习由 Python 接口驱动。点击下方按钮直达各算法探路演示或实验报告。",
+    RECT hd = { hero.left + 26, hero.top + 86, hero.right - 356, hero.top + 112 };
+    draw_text_utf8(hdc, "纯 C11 原生驱动随机回溯、随机化 Prim、BFS 与 DFS；无缝桥接 Python 强化学习（Q-Learning / SARSA）在线训练与热力图可视化。",
                    hd, DT_LEFT | DT_WORDBREAK, G.font_body, T->text_secondary);
 
-    RECT cta1 = { hero.left + 24, hero.bottom - 48, hero.left + 206, hero.bottom - 14 };
-    RECT cta2 = { hero.left + 218, hero.bottom - 48, hero.left + 404, hero.bottom - 14 };
-    RECT cta3 = { hero.left + 416, hero.bottom - 48, hero.left + 586, hero.bottom - 14 };
-    draw_ui_button(hdc, CMD_NAV_ARENA, cta1, "▶ 进入算法探路舞台", BTN_STYLE_PRIMARY, false, true);
-    draw_ui_button(hdc, CMD_NAV_REPORT, cta2, "▤ 打开总实验报告展示", BTN_STYLE_VIOLET, false, true);
-    draw_ui_button(hdc, CMD_NAV_EXP, cta3, "⚗ 自动化实验控制台", BTN_STYLE_CARD_GHOST, false, true);
+    RECT cta1 = { hero.left + 26, hero.bottom - 46, hero.left + 196, hero.bottom - 14 };
+    RECT cta2 = { hero.left + 208, hero.bottom - 46, hero.left + 364, hero.bottom - 14 };
+    RECT cta3 = { hero.left + 376, hero.bottom - 46, hero.left + 532, hero.bottom - 14 };
+    draw_ui_button(hdc, CMD_NAV_ARENA, cta1, "▶ 进入算法舞台", BTN_STYLE_PRIMARY, false, true);
+    draw_ui_button(hdc, CMD_NAV_EXP, cta2, "批量实验中心", BTN_STYLE_CARD_GHOST, false, true);
+    draw_ui_button(hdc, CMD_NAV_REPORT, cta3, "查阅实验报告", BTN_STYLE_CARD_GHOST, false, true);
 
-    /* 右侧实时状态小矩阵 */
+    /* 右侧实时遥测卡片 */
     int stat_x = hero.right - 324;
-    RECT st_box = { stat_x, hero.top + 18, hero.right - 20, hero.bottom - 18 };
-    draw_round_box(hdc, st_box, 12, T->bg_card_alt, T->border_subtle, 1);
+    RECT st_box = { stat_x, hero.top + 18, hero.right - 22, hero.bottom - 18 };
+    draw_round_box(hdc, st_box, 10, T->bg_card_alt, T->border_subtle, 1);
 
     char line1[320], line2[128], line3[128];
-    snprintf(line1, sizeof(line1), "当前地图：%s", G.active_map_label);
-    snprintf(line2, sizeof(line2), "网格尺寸：%d × %d (可行走 %d 格)", G.maze.height, G.maze.width, G.topo.walkable_cells);
-    int c_done = (G.gen_impl[0]?1:0)+(G.gen_impl[1]?1:0)+(G.gen_impl[2]?1:0)+(G.sol_impl[0]?1:0)+(G.sol_impl[1]?1:0)+(G.sol_impl[2]?1:0)+(G.sol_impl[3]?1:0);
-    snprintf(line3, sizeof(line3), "C 模块：%d/7 已实现 | Python RL：%s", c_done, G.sol_impl[4] ? "已就绪" : "待补充");
+    snprintf(line1, sizeof(line1), "当前地图 · %s", G.active_map_label);
+    snprintf(line2, sizeof(line2), "网格尺寸 · %d × %d（可通行 %d 格）", G.maze.height, G.maze.width, G.topo.walkable_cells);
+    int c_done = (G.gen_impl[0]?1:0)+(G.gen_impl[1]?1:0)+(G.sol_impl[0]?1:0)+(G.sol_impl[1]?1:0);
+    snprintf(line3, sizeof(line3), "核心引擎 · C %d/4  |  Python RL %s", c_done, G.sol_impl[2] ? "就绪" : "待补充");
 
-    RECT sl1 = { st_box.left + 14, st_box.top + 16, st_box.right - 12, st_box.top + 42 };
-    RECT sl2 = { st_box.left + 14, st_box.top + 48, st_box.right - 12, st_box.top + 74 };
-    RECT sl3 = { st_box.left + 14, st_box.top + 80, st_box.right - 12, st_box.top + 108 };
+    RECT sl1 = { st_box.left + 16, st_box.top + 16, st_box.right - 14, st_box.top + 40 };
+    RECT sl2 = { st_box.left + 16, st_box.top + 48, st_box.right - 14, st_box.top + 72 };
+    RECT sl3 = { st_box.left + 16, st_box.top + 80, st_box.right - 14, st_box.top + 104 };
     draw_text_utf8(hdc, line1, sl1, DT_LEFT | DT_SINGLELINE | DT_END_ELLIPSIS, G.font_bold, T->text_primary);
     draw_text_utf8(hdc, line2, sl2, DT_LEFT | DT_SINGLELINE, G.font_small, T->text_secondary);
-    draw_text_utf8(hdc, line3, sl3, DT_LEFT | DT_SINGLELINE, G.font_small, T->accent_cyan);
+    draw_text_utf8(hdc, line3, sl3, DT_LEFT | DT_SINGLELINE, G.font_small, T->accent_emerald);
 
-    /* 2. 六大算法探路分入口矩阵 (3 列 x 2 行) */
-    RECT sec_t = { pad, 256, W - pad, 282 };
-    draw_text_utf8(hdc, "🧭 算法探路展示分入口（点击卡片按钮直接进入对应算法单步/动画探路舞台）",
-                   sec_t, DT_LEFT | DT_VCENTER | DT_SINGLELINE, G.font_h3, T->text_primary);
+    /* 2. 四大核心功能 2×2 平衡卡片矩阵 */
+    RECT sec_t = { pad, 250, W - pad, 276 };
+    draw_text_utf8(hdc, "核心模块入口", sec_t, DT_LEFT | DT_VCENTER | DT_SINGLELINE, G.font_h3, T->text_primary);
+    draw_text_utf8(hdc, "点击任意卡片直达交互式单步舞台或迷宫工坊",
+                   (RECT){ pad + 110, 250, W - pad, 276 }, DT_LEFT | DT_VCENTER | DT_SINGLELINE, G.font_small, T->text_muted);
 
     const struct {
         const char *tag;
         const char *title;
         const char *desc;
+        const char *meta;
         const char *btn;
         int cmd;
         bool ready;
-        bool optional;
+        COLORREF accent;
         bool is_rl;
-    } cards[6] = {
-        { "C 语言 · 基础必做", "BFS 广度优先搜索探路",
-          "使用队列按层扩展，严格按“上、右、下、左”考察邻居，保证返回等权迷宫最短路径。",
-          "进入 BFS 探路展示 →", CMD_JUMP_ALGO_BASE + 0, G.sol_impl[0], false, false },
-        { "C 语言 · 基础必做", "DFS 深度优先搜索探路",
-          "使用保存 (r, c, next_dir) 的显式栈模拟递归搜索，展示单路深入、回退及有环图绕行现象。",
-          "进入 DFS 探路展示 →", CMD_JUMP_ALGO_BASE + 1, G.sol_impl[1], false, false },
-        { "C 语言 · 进阶拓展", "A* 启发式搜索探路",
-          "结合已走步数 g(n) 与曼哈顿距离 h(n) 构建最小二叉堆优先队列，兼顾最短性与低扩展量。",
-          "进入 A* 探路展示 →", CMD_JUMP_ALGO_BASE + 2, G.sol_impl[2], true, false },
-        { "C 语言 · 进阶拓展", "Greedy 贪心最佳优先探路",
-          "仅按到终点 T 的启发距离 f(n)=h(n) 贪心推进，直观对比搜索扩展速度与路径最优性的取舍。",
-          "进入 Greedy 探路展示 →", CMD_JUMP_ALGO_BASE + 3, G.sol_impl[3], true, false },
-        { "Python 接口 · 强化学习", "强化学习智能体寻路 (RL)",
-          "支持 Q-Learning / SARSA 在线训练，叠加状态价值 V(s) 热力图、贪心策略方向箭头与收敛曲线。",
-          "进入强化学习探路实验室 →", CMD_JUMP_ALGO_BASE + 4, G.sol_impl[4], false, true },
-        { "C 语言 · 迷宫生成工坊", "迷宫生成与拓扑死胡同体检",
-          "支持随机回溯与随机化 Prim 生成 2×2~50×50 迷宫，实时检验连通无环树性质与逻辑死胡同数。",
-          "打开迷宫生成与地图工坊 →", CMD_NAV_ARENA, G.gen_impl[0] && G.gen_impl[1], false, false }
+    } cards[4] = {
+        { "C11 · 基础必做", "BFS 广度优先搜索",
+          "采用循环队列按层向外波纹扩展，严格按上、右、下、左顺序考察四邻接格子，在等权迷宫上保证返回最短路径。",
+          "数据结构：FIFO 队列  ·  最优性：保证最短路",
+          "进入 BFS 探路舞台 →", CMD_JUMP_ALGO_BASE + 0, G.sol_impl[0], T->accent_indigo, false },
+        { "C11 · 基础必做", "DFS 深度优先搜索",
+          "使用保存 (r, c, next_dir) 的显式帧栈精确模拟递归回溯，直观呈现单路深入、死胡同退回与有环绕行特征。",
+          "数据结构：显式帧栈  ·  特征：深度探索与回溯",
+          "进入 DFS 探路舞台 →", CMD_JUMP_ALGO_BASE + 1, G.sol_impl[1], T->accent_cyan, false },
+        { "Python · 自主拓展", "强化学习智能体 (RL)",
+          "支持 Q-Learning 与 SARSA 在线交互训练，实时绘制平滑奖励收敛曲线，并叠加 V(s) 状态价值热力图与策略箭头场。",
+          "交互接口：code/rl/rl_agent.py  ·  可视化：热力图 + Q 值探针",
+          "进入 RL 训练实验室 →", CMD_JUMP_ALGO_BASE + 2, G.sol_impl[2], T->accent_violet, true },
+        { "C11 · 迷宫生成", "迷宫生成与拓扑体检工坊",
+          "支持随机回溯与随机化 Prim（前沿边）生成 2×2 ~ 50×50 迷宫，实时检验连通无环树性质（E = V - 1）与死胡同数。",
+          "文件读写：.txt 导入 / 保存  ·  同种子 100% 可复现",
+          "打开迷宫生成工坊 →", CMD_NAV_ARENA, G.gen_impl[0] && G.gen_impl[1], T->accent_emerald, false }
     };
 
-    int gap = 16;
-    int cw = (content_w - gap * 2) / 3;
-    int top_y = 290;
-    int avail_h = H - top_y - 110;
+    int gap = 18;
+    int cw = (content_w - gap) / 2;
+    int top_y = 286;
+    int avail_h = H - top_y - 108;
     int ch = (avail_h - gap) / 2;
-    if (ch < 152) ch = 152;
+    if (ch < 150) ch = 150;
 
-    for (int i = 0; i < 6; ++i) {
-        int r = i / 3, c = i % 3;
+    for (int i = 0; i < 4; ++i) {
+        int r = i / 2, c = i % 2;
         int x = pad + c * (cw + gap);
         int y = top_y + r * (ch + gap);
         RECT crc = { x, y, x + cw, y + ch };
 
-        COLORREF brd = cards[i].is_rl ? T->accent_violet : T->border_subtle;
-        draw_round_box(hdc, crc, 14, T->bg_card, brd, 1);
+        draw_round_box(hdc, crc, 13, T->bg_card, T->border_subtle, 1);
+        fill_solid(hdc, (RECT){ crc.left + 18, crc.top + 1, crc.left + 84, crc.top + 4 }, cards[i].accent);
 
-        COLORREF tag_col = cards[i].is_rl ? T->accent_violet : (cards[i].optional ? T->accent_cyan : T->accent_indigo);
-        draw_pill_tag(hdc, x + 16, y + 14, cards[i].tag, blend_rgb(T->bg_card, tag_col, 0.20), tag_col, NULL);
+        draw_pill_tag(hdc, x + 20, y + 16, cards[i].tag, blend_rgb(T->bg_card, cards[i].accent, 0.16), cards[i].accent, NULL);
 
-        const char *st_txt = cards[i].ready ? "✓ 已实现" : (cards[i].optional ? "选做待补充" : "待补充代码");
+        const char *st_txt = cards[i].ready ? "✓ 就绪" : "待补充";
         COLORREF st_col = cards[i].ready ? T->accent_emerald : T->accent_amber;
-        draw_pill_tag(hdc, crc.right - 104, y + 14, st_txt, blend_rgb(T->bg_card, st_col, 0.18), st_col, NULL);
+        draw_pill_tag(hdc, crc.right - 84, y + 16, st_txt, blend_rgb(T->bg_card, st_col, 0.16), st_col, NULL);
 
-        RECT ct = { x + 16, y + 44, crc.right - 16, y + 70 };
-        draw_text_utf8(hdc, cards[i].title, ct, DT_LEFT | DT_VCENTER | DT_SINGLELINE, G.font_h3, T->text_primary);
+        RECT ct = { x + 20, y + 48, crc.right - 20, y + 74 };
+        draw_text_utf8(hdc, cards[i].title, ct, DT_LEFT | DT_VCENTER | DT_SINGLELINE, G.font_h2, T->text_primary);
 
-        RECT cd = { x + 16, y + 72, crc.right - 16, crc.bottom - 48 };
-        draw_text_utf8(hdc, cards[i].desc, cd, DT_LEFT | DT_WORDBREAK, G.font_small, T->text_secondary);
+        RECT cd = { x + 20, y + 78, crc.right - 20, crc.bottom - 68 };
+        draw_text_utf8(hdc, cards[i].desc, cd, DT_LEFT | DT_WORDBREAK, G.font_body, T->text_secondary);
 
-        RECT cb = { x + 16, crc.bottom - 42, crc.right - 16, crc.bottom - 11 };
+        RECT cm = { x + 20, crc.bottom - 64, crc.right - 20, crc.bottom - 46 };
+        draw_text_utf8(hdc, cards[i].meta, cm, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS, G.font_small, T->text_muted);
+
+        RECT cb = { x + 20, crc.bottom - 40, crc.right - 20, crc.bottom - 12 };
         draw_ui_button(hdc, cards[i].cmd, cb, cards[i].btn,
                        cards[i].is_rl ? BTN_STYLE_VIOLET : BTN_STYLE_CARD_GHOST, false, true);
     }
 
-    /* 3. 底部双横幅：实验控制与总报告入口 */
-    int bot_y = top_y + ch * 2 + gap + 14;
+    /* 3. 底部双横幅：实验中心与总报告入口 */
+    int bot_y = top_y + ch * 2 + gap + 16;
     if (bot_y + 72 < H - 12) {
         int bw = (content_w - gap) / 2;
-        RECT b1 = { pad, bot_y, pad + bw, H - 16 };
-        RECT b2 = { pad + bw + gap, bot_y, W - pad, H - 16 };
-        draw_round_box(hdc, b1, 13, T->bg_card, T->border_subtle, 1);
-        draw_round_box(hdc, b2, 13, T->bg_card, T->border_accent, 1);
+        RECT b1 = { pad, bot_y, pad + bw, H - 18 };
+        RECT b2 = { pad + bw + gap, bot_y, W - pad, H - 18 };
+        draw_round_box(hdc, b1, 12, T->bg_card, T->border_subtle, 1);
+        draw_round_box(hdc, b2, 12, T->bg_card, T->border_subtle, 1);
+        fill_solid(hdc, (RECT){ b1.left + 1, b1.top + 12, b1.left + 4, b1.bottom - 12 }, T->accent_cyan);
+        fill_solid(hdc, (RECT){ b2.left + 1, b2.top + 12, b2.left + 4, b2.bottom - 12 }, T->accent_indigo);
 
-        RECT b1t = { b1.left + 18, b1.top + 10, b1.right - 175, b1.bottom - 10 };
-        draw_text_utf8(hdc, "⚗ 12 张标准地图对比实验 & RL 超参消融控制器\n一键自动生成地图并在同一张地图上评测 C 与 Python RL 算法",
+        RECT b1t = { b1.left + 20, b1.top + 12, b1.right - 166, b1.bottom - 12 };
+        draw_text_utf8(hdc, "12 图标准对比实验 & RL 超参消融中心\n同文件对比 BFS / DFS / Python RL，一键生成数据表",
                        b1t, DT_LEFT | DT_WORDBREAK, G.font_small, T->text_secondary);
-        RECT b1btn = { b1.right - 162, (b1.top + b1.bottom)/2 - 16, b1.right - 16, (b1.top + b1.bottom)/2 + 16 };
-        draw_ui_button(hdc, CMD_NAV_EXP, b1btn, "进入实验控制台 →", BTN_STYLE_CARD_GHOST, false, true);
+        RECT b1btn = { b1.right - 154, (b1.top + b1.bottom)/2 - 16, b1.right - 18, (b1.top + b1.bottom)/2 + 16 };
+        draw_ui_button(hdc, CMD_NAV_EXP, b1btn, "进入实验中心 →", BTN_STYLE_CARD_GHOST, false, true);
 
-        RECT b2t = { b2.left + 18, b2.top + 10, b2.right - 185, b2.bottom - 10 };
-        draw_text_utf8(hdc, "▤ 总实验报告与实时实验数据展示中心\n直接阅览渲染后的《实验报告.md》、章节大纲导航与最新实验汇总表",
+        RECT b2t = { b2.left + 20, b2.top + 12, b2.right - 166, b2.bottom - 12 };
+        draw_text_utf8(hdc, "总实验报告与实测数据展示中心\n内置渲染《实验报告.md》、章节导航与最新实验明细表",
                        b2t, DT_LEFT | DT_WORDBREAK, G.font_small, T->text_secondary);
-        RECT b2btn = { b2.right - 174, (b2.top + b2.bottom)/2 - 16, b2.right - 16, (b2.top + b2.bottom)/2 + 16 };
-        draw_ui_button(hdc, CMD_NAV_REPORT, b2btn, "查看总实验报告 →", BTN_STYLE_PRIMARY, false, true);
+        RECT b2btn = { b2.right - 154, (b2.top + b2.bottom)/2 - 16, b2.right - 18, (b2.top + b2.bottom)/2 + 16 };
+        draw_ui_button(hdc, CMD_NAV_REPORT, b2btn, "查看实验报告 →", BTN_STYLE_PRIMARY, false, true);
     }
 }
 
@@ -1419,13 +1458,13 @@ static void paint_view_arena(HDC hdc, int W, int H) {
     int lx = left_rc.left + 14, rx = left_rc.right - 14, y = left_rc.top + 14;
 
     RECT t1 = { lx, y, rx, y + 22 };
-    draw_text_utf8(hdc, "🧱 迷宫生成设置 (C 语言)", t1, DT_LEFT | DT_SINGLELINE, G.font_h3, T->text_primary);
+    draw_text_utf8(hdc, "迷宫生成设置 (C11)", t1, DT_LEFT | DT_SINGLELINE, G.font_h3, T->text_primary);
     y += 28;
 
-    const char *gen_names[3] = { "随机回溯", "随机化 Prim", "拓展生成" };
-    int gw = (rx - lx - 8) / 3;
-    for (int i = 0; i < 3; ++i) {
-        RECT grc = { lx + i * (gw + 4), y, lx + i * (gw + 4) + gw, y + 28 };
+    const char *gen_names[2] = { "随机回溯", "随机化 Prim" };
+    int gw = (rx - lx - 6) / 2;
+    for (int i = 0; i < 2; ++i) {
+        RECT grc = { lx + i * (gw + 6), y, lx + i * (gw + 6) + gw, y + 28 };
         draw_ui_button(hdc, CMD_GEN_ALGO_BASE + i, grc, gen_names[i], BTN_STYLE_TAB, (int)G.gen_algo == i, true);
     }
     y += 36;
@@ -1455,34 +1494,34 @@ static void paint_view_arena(HDC hdc, int W, int H) {
     draw_text_utf8(hdc, buf, sl_rc, DT_LEFT | DT_VCENTER | DT_SINGLELINE, G.font_body, T->text_secondary);
     draw_ui_button(hdc, CMD_GEN_SEED_M1,  (RECT){ rx - 134, y, rx - 100, y + 26 }, "-1", BTN_STYLE_CARD_GHOST, false, true);
     draw_ui_button(hdc, CMD_GEN_SEED_P1,  (RECT){ rx - 96,  y, rx - 62,  y + 26 }, "+1", BTN_STYLE_CARD_GHOST, false, true);
-    draw_ui_button(hdc, CMD_GEN_SEED_RND, (RECT){ rx - 58,  y, rx,       y + 26 }, "🎲随机", BTN_STYLE_CARD_GHOST, false, true);
+    draw_ui_button(hdc, CMD_GEN_SEED_RND, (RECT){ rx - 58,  y, rx,       y + 26 }, "随机", BTN_STYLE_CARD_GHOST, false, true);
     y += 32;
 
     int hw = (rx - lx - 6) / 2;
-    draw_ui_button(hdc, CMD_GEN_PRESET_10, (RECT){ lx, y, lx + hw, y + 26 }, "预设 10×10 种子1", BTN_STYLE_CARD_GHOST, false, true);
-    draw_ui_button(hdc, CMD_GEN_PRESET_20, (RECT){ lx + hw + 6, y, rx, y + 26 }, "预设 20×20 种子1", BTN_STYLE_CARD_GHOST, false, true);
+    draw_ui_button(hdc, CMD_GEN_PRESET_10, (RECT){ lx, y, lx + hw, y + 26 }, "10×10 · 种子 1", BTN_STYLE_CARD_GHOST, false, true);
+    draw_ui_button(hdc, CMD_GEN_PRESET_20, (RECT){ lx + hw + 6, y, rx, y + 26 }, "20×20 · 种子 1", BTN_STYLE_CARD_GHOST, false, true);
     y += 32;
 
-    draw_ui_button(hdc, CMD_DO_GENERATE, (RECT){ lx, y, rx, y + 34 }, "⚡ 生成并显示迷宫", BTN_STYLE_PRIMARY, false, true);
+    draw_ui_button(hdc, CMD_DO_GENERATE, (RECT){ lx, y, rx, y + 34 }, "生成并显示迷宫", BTN_STYLE_PRIMARY, false, true);
     y += 44;
 
     fill_solid(hdc, (RECT){ lx, y, rx, y + 1 }, T->border_subtle);
     y += 10;
 
     /* 地图加载与保存模块 */
-    draw_text_utf8(hdc, "📂 地图加载与保存 (.txt)", (RECT){ lx, y, rx, y + 22 }, DT_LEFT | DT_SINGLELINE, G.font_h3, T->text_primary);
+    draw_text_utf8(hdc, "地图加载与保存 (.txt)", (RECT){ lx, y, rx, y + 22 }, DT_LEFT | DT_SINGLELINE, G.font_h3, T->text_primary);
     y += 26;
 
-    draw_ui_button(hdc, CMD_LOAD_PRESET_LOOP,    (RECT){ lx, y, lx + hw, y + 27 }, "5×7 官方有环图", BTN_STYLE_CARD_GHOST, false, true);
+    draw_ui_button(hdc, CMD_LOAD_PRESET_LOOP,    (RECT){ lx, y, lx + hw, y + 27 }, "5×7 官方有环", BTN_STYLE_CARD_GHOST, false, true);
     draw_ui_button(hdc, CMD_LOAD_PRESET_UNREACH, (RECT){ lx + hw + 6, y, rx, y + 27 }, "5×5 官方不可达", BTN_STYLE_CARD_GHOST, false, true);
     y += 32;
     draw_ui_button(hdc, CMD_LOAD_PRESET_TREE15,  (RECT){ lx, y, lx + hw, y + 27 }, "15×15 无环示范", BTN_STYLE_CARD_GHOST, false, true);
     draw_ui_button(hdc, CMD_LOAD_PRESET_BRAID11, (RECT){ lx + hw + 6, y, rx, y + 27 }, "11×11 多环示范", BTN_STYLE_CARD_GHOST, false, true);
     y += 33;
 
-    draw_ui_button(hdc, CMD_OPEN_FILE_DIALOG, (RECT){ lx, y, rx, y + 30 }, "📥 打开本地 .txt 地图文件...", BTN_STYLE_CARD_GHOST, false, true);
+    draw_ui_button(hdc, CMD_OPEN_FILE_DIALOG, (RECT){ lx, y, rx, y + 30 }, "打开本地 .txt 地图...", BTN_STYLE_CARD_GHOST, false, true);
     y += 35;
-    draw_ui_button(hdc, CMD_SAVE_QUICK,       (RECT){ lx, y, lx + hw, y + 30 }, "💾 快速保存迷宫", BTN_STYLE_CARD_GHOST, false, true);
+    draw_ui_button(hdc, CMD_SAVE_QUICK,       (RECT){ lx, y, lx + hw, y + 30 }, "快速保存", BTN_STYLE_CARD_GHOST, false, true);
     draw_ui_button(hdc, CMD_SAVE_FILE_DIALOG, (RECT){ lx + hw + 6, y, rx, y + 30 }, "另存为 .txt...", BTN_STYLE_CARD_GHOST, false, true);
     y += 40;
 
@@ -1490,7 +1529,7 @@ static void paint_view_arena(HDC hdc, int W, int H) {
     y += 10;
 
     /* 迷宫拓扑实时体检面板 */
-    draw_text_utf8(hdc, "🔬 迷宫拓扑实时体检", (RECT){ lx, y, rx, y + 22 }, DT_LEFT | DT_SINGLELINE, G.font_h3, T->text_primary);
+    draw_text_utf8(hdc, "迷宫拓扑实时体检", (RECT){ lx, y, rx, y + 22 }, DT_LEFT | DT_SINGLELINE, G.font_h3, T->text_primary);
     y += 26;
 
     char kv[5][96];
@@ -1520,19 +1559,19 @@ static void paint_view_arena(HDC hdc, int W, int H) {
     RECT tab_bar = { mid_rc.left, mid_rc.top, mid_rc.right, mid_rc.top + 46 };
     draw_round_box(hdc, tab_bar, 12, T->bg_card, T->border_subtle, 1);
 
-    const char *sol_tabs[5] = { "BFS 广度(C)", "DFS 深度(C)", "A* 启发(C)", "Greedy 贪心(C)", "🤖 强化学习(Py)" };
-    int tw = (tab_bar.right - tab_bar.left - 118 - 28) / 5;
-    if (tw > 128) tw = 128;
-    for (int i = 0; i < 5; ++i) {
-        RECT trc = { tab_bar.left + 8 + i * (tw + 5), tab_bar.top + 8,
-                     tab_bar.left + 8 + i * (tw + 5) + tw, tab_bar.bottom - 8 };
+    const char *sol_tabs[3] = { "BFS 广度优先 (C)", "DFS 深度优先 (C)", "RL 强化学习 (Py)" };
+    int tw = (tab_bar.right - tab_bar.left - 118 - 22) / 3;
+    if (tw > 186) tw = 186;
+    for (int i = 0; i < 3; ++i) {
+        RECT trc = { tab_bar.left + 8 + i * (tw + 6), tab_bar.top + 8,
+                     tab_bar.left + 8 + i * (tw + 6) + tw, tab_bar.bottom - 8 };
         draw_ui_button(hdc, CMD_SELECT_ALGO_BASE + i, trc, sol_tabs[i],
-                       (i == 4 && G.solver_tab == 4) ? BTN_STYLE_VIOLET : BTN_STYLE_TAB,
+                       (i == 2 && G.solver_tab == ARENA_SOLVER_RL) ? BTN_STYLE_VIOLET : BTN_STYLE_TAB,
                        (int)G.solver_tab == i, true);
     }
     draw_ui_button(hdc, CMD_NAV_HUB,
                    (RECT){ tab_bar.right - 102, tab_bar.top + 8, tab_bar.right - 8, tab_bar.bottom - 8 },
-                   "⌂ 返回总界面", BTN_STYLE_CARD_GHOST, false, true);
+                   "← 返回总览", BTN_STYLE_CARD_GHOST, false, true);
 
     /* 画布外框与顶部坐标悬停条 */
     RECT stage_card = { mid_rc.left, tab_bar.bottom + 10, mid_rc.right, bot_y - 102 };
@@ -1592,20 +1631,20 @@ static void paint_view_arena(HDC hdc, int W, int H) {
     draw_round_box(hdc, dock, 12, T->bg_card, T->border_subtle, 1);
 
     int dx = dock.left + 12, dy = dock.top + 10;
-    draw_ui_button(hdc, CMD_PLAY_PAUSE,   (RECT){ dx, dy, dx + 88, dy + 32 },
+    draw_ui_button(hdc, CMD_PLAY_PAUSE,   (RECT){ dx, dy, dx + 86, dy + 32 },
                    G.is_playing ? "⏸ 暂停" : "▶ 开始", BTN_STYLE_PRIMARY, false, !G.rl_busy);
-    draw_ui_button(hdc, CMD_STEP_ONCE,    (RECT){ dx + 94, dy, dx + 182, dy + 32 },
-                   "⏭ 单步", BTN_STYLE_CARD_GHOST, false, !G.rl_busy);
-    draw_ui_button(hdc, CMD_INSTANT_END,  (RECT){ dx + 188, dy, dx + 284, dy + 32 },
-                   "⏩ 直达结果", BTN_STYLE_CARD_GHOST, false, !G.rl_busy);
-    draw_ui_button(hdc, CMD_RESET_SEARCH, (RECT){ dx + 290, dy, dx + 374, dy + 32 },
-                   "⏮ 重置", BTN_STYLE_DANGER, false, !G.rl_busy);
+    draw_ui_button(hdc, CMD_STEP_ONCE,    (RECT){ dx + 92, dy, dx + 174, dy + 32 },
+                   "单步 →", BTN_STYLE_CARD_GHOST, false, !G.rl_busy);
+    draw_ui_button(hdc, CMD_INSTANT_END,  (RECT){ dx + 180, dy, dx + 266, dy + 32 },
+                   "直达结果", BTN_STYLE_CARD_GHOST, false, !G.rl_busy);
+    draw_ui_button(hdc, CMD_RESET_SEARCH, (RECT){ dx + 272, dy, dx + 346, dy + 32 },
+                   "↺ 重置", BTN_STYLE_DANGER, false, !G.rl_busy);
 
-    draw_text_utf8(hdc, "快捷键: 空格=开始/暂停  N=单步  R=重置",
-                   (RECT){ dx + 384, dy, dock.right - 14, dy + 32 },
+    draw_text_utf8(hdc, "Space 播放 · N 单步 · R 重置 · 1-3 切换",
+                   (RECT){ dx + 356, dy, dock.right - 14, dy + 32 },
                    DT_RIGHT | DT_VCENTER | DT_SINGLELINE, G.font_small, T->text_muted);
 
-    /* 进度滑条 & 速度滑条 */
+    /* 进度滑条 & 速度滑条（带圆形触控把手） */
     int total_steps = (G.trace && G.trace->step_count > 0) ? G.trace->step_count : 0;
     char prog_lbl[96], spd_lbl[64];
     snprintf(prog_lbl, sizeof(prog_lbl), "单步进度: %d / %d", G.current_step, total_steps);
@@ -1615,33 +1654,39 @@ static void paint_view_arena(HDC hdc, int W, int H) {
     draw_text_utf8(hdc, prog_lbl, (RECT){ dx, bar_y, dx + 135, bar_y + 22 },
                    DT_LEFT | DT_VCENTER | DT_SINGLELINE, G.font_small, T->text_secondary);
 
-    RECT sbar = { dx + 138, bar_y + 6, dock.right - 220, bar_y + 16 };
+    RECT sbar = { dx + 138, bar_y + 7, dock.right - 220, bar_y + 15 };
     G.scrub_bar_rc = (RECT){ sbar.left, bar_y, sbar.right, bar_y + 22 };
-    draw_round_box(hdc, sbar, 5, T->bg_input, T->border_subtle, 1);
+    draw_round_box(hdc, sbar, 4, T->bg_input, T->border_subtle, 1);
+    int s_knob_x = sbar.left;
     if (total_steps > 0 && G.current_step > 0) {
         int fw = (int)((double)G.current_step / (double)total_steps * (sbar.right - sbar.left));
-        if (fw > 4) draw_round_box(hdc, (RECT){ sbar.left, sbar.top, sbar.left + fw, sbar.bottom }, 5, T->accent_indigo, T->accent_indigo, 0);
+        if (fw > 4) draw_round_box(hdc, (RECT){ sbar.left, sbar.top, sbar.left + fw, sbar.bottom }, 4, T->accent_indigo, T->accent_indigo, 0);
+        s_knob_x = sbar.left + fw;
+    }
+    if (total_steps > 0) {
+        draw_accent_dot(hdc, s_knob_x, (sbar.top + sbar.bottom) / 2, 6, RGB(255, 255, 255), T->accent_indigo);
     }
     register_hotspot(CMD_SCRUB_BAR, G.scrub_bar_rc, total_steps > 0);
 
     draw_text_utf8(hdc, spd_lbl, (RECT){ dock.right - 210, bar_y, dock.right - 118, bar_y + 22 },
                    DT_RIGHT | DT_VCENTER | DT_SINGLELINE, G.font_small, T->text_secondary);
-    RECT vbar = { dock.right - 110, bar_y + 6, dock.right - 14, bar_y + 16 };
+    RECT vbar = { dock.right - 110, bar_y + 7, dock.right - 14, bar_y + 15 };
     G.speed_bar_rc = (RECT){ vbar.left, bar_y, vbar.right, bar_y + 22 };
-    draw_round_box(hdc, vbar, 5, T->bg_input, T->border_subtle, 1);
+    draw_round_box(hdc, vbar, 4, T->bg_input, T->border_subtle, 1);
     int vfw = (int)((double)(G.steps_per_sec - 1) / 119.0 * (vbar.right - vbar.left));
-    if (vfw < 6) vfw = 6;
-    draw_round_box(hdc, (RECT){ vbar.left, vbar.top, vbar.left + vfw, vbar.bottom }, 5, T->accent_cyan, T->accent_cyan, 0);
+    if (vfw < 4) vfw = 4;
+    draw_round_box(hdc, (RECT){ vbar.left, vbar.top, vbar.left + vfw, vbar.bottom }, 4, T->accent_cyan, T->accent_cyan, 0);
+    draw_accent_dot(hdc, vbar.left + vfw, (vbar.top + vbar.bottom) / 2, 6, RGB(255, 255, 255), T->accent_cyan);
     register_hotspot(CMD_SPEED_BAR, G.speed_bar_rc, true);
 
     /* ---------------- 右栏：核心统计指标、RL 训练台与同图多算法对比 ---------------- */
     draw_round_box(hdc, right_rc, 14, T->bg_card, T->border_subtle, 1);
     int rlx = right_rc.left + 14, rrx = right_rc.right - 14, ry = right_rc.top + 14;
 
-    const char *cur_algo_names[5] = { "BFS 广度优先 (C)", "DFS 深度优先 (C)", "A* 启发式 (C)", "Greedy 贪心 (C)", "强化学习 RL (Py)" };
-    draw_text_utf8(hdc, "📊 搜索状态与核心统计", (RECT){ rlx, ry, rrx - 110, ry + 22 }, DT_LEFT | DT_SINGLELINE, G.font_h3, T->text_primary);
-    draw_pill_tag(hdc, rrx - 116, ry, cur_algo_names[G.solver_tab],
-                  blend_rgb(T->bg_card, T->accent_indigo, 0.22), T->accent_indigo, NULL);
+    const char *cur_algo_names[3] = { "BFS 广度优先 (C)", "DFS 深度优先 (C)", "RL 强化学习 (Py)" };
+    draw_text_utf8(hdc, "搜索状态与统计", (RECT){ rlx, ry, rrx - 118, ry + 22 }, DT_LEFT | DT_SINGLELINE, G.font_h3, T->text_primary);
+    draw_pill_tag(hdc, rrx - 122, ry, cur_algo_names[G.solver_tab],
+                  blend_rgb(T->bg_card, T->accent_indigo, 0.18), T->accent_indigo, NULL);
     ry += 28;
 
     /* 状态提示横幅 */
@@ -1726,7 +1771,7 @@ static void paint_view_arena(HDC hdc, int W, int H) {
         draw_round_box(hdc, rl_box, 11, blend_rgb(T->bg_card, T->accent_violet, 0.10), T->accent_violet, 1);
         int ix = rlx + 10, irx = rrx - 10, iy = ry + 8;
 
-        draw_text_utf8(hdc, "🤖 Python 强化学习训练台", (RECT){ ix, iy, irx - 92, iy + 22 },
+        draw_text_utf8(hdc, "Python 强化学习训练台", (RECT){ ix, iy, irx - 92, iy + 22 },
                        DT_LEFT | DT_SINGLELINE, G.font_bold, T->text_primary);
         draw_ui_button(hdc, CMD_RL_MODE_TOGGLE, (RECT){ irx - 94, iy, irx, iy + 22 },
                        G.rl_mode == 0 ? "Q-Learning" : "SARSA", BTN_STYLE_VIOLET, false, !G.rl_busy);
@@ -1755,7 +1800,7 @@ static void paint_view_arena(HDC hdc, int W, int H) {
         iy += 28;
 
         draw_ui_button(hdc, CMD_RL_START_TRAIN, (RECT){ ix, iy, irx, iy + 30 },
-                       G.rl_busy ? "⏳ 训练执行中..." : "🚀 启动 RL 训练并推演路径", BTN_STYLE_VIOLET, false, !G.rl_busy);
+                       G.rl_busy ? "训练执行中..." : "▶ 启动 RL 训练并推演路径", BTN_STYLE_VIOLET, false, !G.rl_busy);
         iy += 35;
 
         paint_line_chart_box(hdc, (RECT){ ix, iy, irx, rl_box.bottom - 8 },
@@ -1769,14 +1814,14 @@ static void paint_view_arena(HDC hdc, int W, int H) {
 
     /* 当前迷宫同图多算法对比表 */
     if (ry + 70 < right_rc.bottom - 8) {
-        draw_text_utf8(hdc, "⚖ 当前迷宫同图对比", (RECT){ rlx, ry, rrx - 105, ry + 24 },
+        draw_text_utf8(hdc, "当前迷宫同图对比", (RECT){ rlx, ry, rrx - 105, ry + 24 },
                        DT_LEFT | DT_VCENTER | DT_SINGLELINE, G.font_bold, T->text_primary);
         draw_ui_button(hdc, CMD_COMPARE_ALL_C, (RECT){ rrx - 104, ry, rrx, ry + 24 },
-                       "同图跑全部C", BTN_STYLE_CARD_GHOST, false, true);
+                       "同图跑 BFS/DFS", BTN_STYLE_CARD_GHOST, false, true);
         ry += 28;
 
-        const char *short_n[5] = { "BFS (C)", "DFS (C)", "A* (C)", "Greedy", "RL (Py)" };
-        for (int i = 0; i < 5 && ry + 22 <= right_rc.bottom - 8; ++i) {
+        const char *short_n[3] = { "BFS (C)", "DFS (C)", "RL (Py)" };
+        for (int i = 0; i < 3 && ry + 22 <= right_rc.bottom - 8; ++i) {
             RECT rrc = { rlx, ry, rrx, ry + 21 };
             draw_round_box(hdc, rrc, 5, T->bg_card_alt, T->bg_card_alt, 0);
             char row_s[128];
@@ -1786,9 +1831,9 @@ static void paint_view_arena(HDC hdc, int W, int H) {
                 snprintf(row_s, sizeof(row_s), "%-9s  ✓ 长度=%-4d 扩展=%d",
                          short_n[i], G.same_maze[i].path_length, G.same_maze[i].expanded_count);
             } else if (G.same_maze[i].status == SEARCH_NO_PATH) {
-                snprintf(row_s, sizeof(row_s), "%-9s  ✗ 无路可达 (扩展=%d)", short_n[i], G.same_maze[i].expanded_count);
+                snprintf(row_s, sizeof(row_s), "%-9s  × 无路可达 (扩展=%d)", short_n[i], G.same_maze[i].expanded_count);
             } else {
-                snprintf(row_s, sizeof(row_s), "%-9s  ⚠ 达上限/未实现", short_n[i]);
+                snprintf(row_s, sizeof(row_s), "%-9s  未收敛/截断", short_n[i]);
             }
             draw_text_utf8(hdc, row_s, (RECT){ rlx + 8, ry, rrx - 6, ry + 21 },
                            DT_LEFT | DT_VCENTER | DT_SINGLELINE, G.font_mono,
@@ -1801,53 +1846,55 @@ static void paint_view_arena(HDC hdc, int W, int H) {
 /* 视图 3：自动化实验控制台 */
 static void paint_view_experiments(HDC hdc, int W, int H) {
     const ThemePalette *T = theme();
-    int pad = 22;
+    int pad = 24;
 
-    RECT head = { pad, 76, W - pad, 166 };
-    draw_round_box(hdc, head, 14, T->bg_card, T->border_accent, 1);
-    draw_text_utf8(hdc, "⚗ 批量对比实验与强化学习超参消融控制台",
-                   (RECT){ head.left + 20, head.top + 14, head.right - 360, head.top + 42 },
+    RECT head = { pad, 74, W - pad, 162 };
+    draw_round_box(hdc, head, 13, T->bg_card, T->border_subtle, 1);
+    fill_solid(hdc, (RECT){ head.left + 1, head.top + 12, head.left + 4, head.bottom - 12 }, T->accent_cyan);
+
+    draw_text_utf8(hdc, "批量对比实验与强化学习超参消融中心",
+                   (RECT){ head.left + 22, head.top + 14, head.right - 360, head.top + 40 },
                    DT_LEFT | DT_SINGLELINE, G.font_h2, T->text_primary);
-    draw_text_utf8(hdc, "一键完成任务书第 4 章 12 张标准生成地图（随机回溯 vs Prim × 10×10、20×20 × 种子 1,2,3）同图对比，以及 Python RL 多种子 α/γ/ε 消融实验。",
-                   (RECT){ head.left + 20, head.top + 44, head.right - 360, head.bottom - 10 },
+    draw_text_utf8(hdc, "一键完成 12 张标准生成地图（随机回溯 vs Prim × 10×10、20×20 × 种子 1,2,3）同图对比（BFS / DFS / Python RL），以及多种子 α/γ/ε 消融实验。",
+                   (RECT){ head.left + 22, head.top + 44, head.right - 360, head.bottom - 10 },
                    DT_LEFT | DT_WORDBREAK, G.font_body, T->text_secondary);
 
-    draw_ui_button(hdc, CMD_EXP_RUN_ALL, (RECT){ head.right - 336, head.top + 14, head.right - 18, head.top + 48 },
-                   G.exp_busy ? "⏳ 正在后台执行实验..." : "🚀 一键运行全套对比实验 (C + Python RL)",
+    draw_ui_button(hdc, CMD_EXP_RUN_ALL, (RECT){ head.right - 336, head.top + 14, head.right - 18, head.top + 46 },
+                   G.exp_busy ? "后台执行中..." : "▶ 一键运行全套对比实验 (C + RL)",
                    BTN_STYLE_PRIMARY, false, !G.exp_busy);
-    draw_ui_button(hdc, CMD_EXP_RUN_C,   (RECT){ head.right - 336, head.top + 54, head.right - 182, head.bottom - 10 },
+    draw_ui_button(hdc, CMD_EXP_RUN_C,   (RECT){ head.right - 336, head.top + 52, head.right - 182, head.bottom - 10 },
                    "仅运行 C 12图基准", BTN_STYLE_CARD_GHOST, false, !G.exp_busy);
-    draw_ui_button(hdc, CMD_EXP_RUN_RL,  (RECT){ head.right - 174, head.top + 54, head.right - 18,  head.bottom - 10 },
+    draw_ui_button(hdc, CMD_EXP_RUN_RL,  (RECT){ head.right - 174, head.top + 52, head.right - 18,  head.bottom - 10 },
                    "仅运行 RL 消融实验", BTN_STYLE_VIOLET, false, !G.exp_busy);
 
-    RECT ban = { pad, 174, W - pad, 204 };
+    RECT ban = { pad, 172, W - pad, 202 };
     draw_round_box(hdc, ban, 8, T->bg_card_alt, T->border_subtle, 1);
-    draw_text_utf8(hdc, G.exp_banner[0] ? G.exp_banner : "提示：补充完 ##YOUR CODE HERE## 后点击右上角运行实验，所有生成地图与 Markdown/CSV 数据表将自动落盘至 dataset/ 与 datas/。",
-                   (RECT){ ban.left + 12, ban.top, ban.right - 12, ban.bottom },
+    draw_text_utf8(hdc, G.exp_banner[0] ? G.exp_banner : "点击右上角按钮自动采集实测数据，全部生成地图与 Markdown / CSV / JSON 汇总表将同步落盘至 dataset/ 与 datas/。",
+                   (RECT){ ban.left + 14, ban.top, ban.right - 14, ban.bottom },
                    DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS, G.font_small, T->accent_cyan);
 
-    /* 明细数据表格卡片（每行可直接载入探路舞台演示！） */
-    RECT tbl = { pad, 214, W - pad, H - 16 };
-    draw_round_box(hdc, tbl, 14, T->bg_card, T->border_subtle, 1);
+    /* 明细数据表格卡片（精简为宽敞 9 列，点击载入直达舞台回放） */
+    RECT tbl = { pad, 212, W - pad, H - 16 };
+    draw_round_box(hdc, tbl, 13, T->bg_card, T->border_subtle, 1);
 
-    draw_text_utf8(hdc, "📋 12 张标准生成地图与特殊核验图实验明细（点击右侧“载入演示”可直接进入舞台单步回放该地图）",
+    draw_text_utf8(hdc, "12 张标准生成地图与特殊核验图实验明细（点击“载入”进入舞台单步回放）",
                    (RECT){ tbl.left + 16, tbl.top + 10, tbl.right - 180, tbl.top + 36 },
                    DT_LEFT | DT_VCENTER | DT_SINGLELINE, G.font_bold, T->text_primary);
-    draw_ui_button(hdc, CMD_NAV_REPORT, (RECT){ tbl.right - 172, tbl.top + 8, tbl.right - 16, tbl.top + 36 },
+    draw_ui_button(hdc, CMD_NAV_REPORT, (RECT){ tbl.right - 168, tbl.top + 8, tbl.right - 16, tbl.top + 36 },
                    "打开总实验报告 →", BTN_STYLE_PRIMARY, false, true);
 
     int tx = tbl.left + 14, trx = tbl.right - 14, ty = tbl.top + 44;
     RECT th = { tx, ty, trx, ty + 28 };
     draw_round_box(hdc, th, 6, T->bg_card_alt, T->border_subtle, 1);
 
-    int col_x[11];
+    int col_x[9];
     int tw = trx - tx;
-    const double ratios[11] = { 0.00, 0.20, 0.27, 0.32, 0.40, 0.47, 0.57, 0.67, 0.76, 0.85, 0.93 };
-    for (int c = 0; c < 11; ++c) col_x[c] = tx + (int)(tw * ratios[c]);
+    const double ratios[9] = { 0.00, 0.24, 0.32, 0.38, 0.48, 0.56, 0.68, 0.80, 0.91 };
+    for (int c = 0; c < 9; ++c) col_x[c] = tx + (int)(tw * ratios[c]);
 
-    const char *headers[11] = { "生成策略 / 地图名", "尺寸", "种子", "拓扑", "死胡同", "BFS(长/扩)", "DFS(长/扩)", "A*(长/扩)", "Greedy", "RL(长)", "操作" };
-    for (int c = 0; c < 11; ++c) {
-        int r_edge = (c < 10) ? col_x[c + 1] - 4 : trx - 4;
+    const char *headers[9] = { "生成策略 / 地图", "尺寸", "种子", "拓扑", "死胡同", "BFS (长/扩)", "DFS (长/扩)", "RL (长)", "操作" };
+    for (int c = 0; c < 9; ++c) {
+        int r_edge = (c < 8) ? col_x[c + 1] - 4 : trx - 4;
         draw_text_utf8(hdc, headers[c], (RECT){ col_x[c] + 6, ty, r_edge, ty + 28 },
                        DT_LEFT | DT_VCENTER | DT_SINGLELINE, G.font_bold, T->text_secondary);
     }
@@ -1873,7 +1920,7 @@ static void paint_view_experiments(HDC hdc, int W, int H) {
             strcpy(c_de, "-");
         } else {
             snprintf(c_sd, sizeof(c_sd), "%d", r->seed);
-            strcpy(c_tp, !r->generated ? "待生成" : (r->tree_ok ? "✓ 无环树" : "✗ 异常"));
+            strcpy(c_tp, !r->generated ? "待生成" : (r->tree_ok ? "✓ 无环树" : "× 异常"));
             if (r->generated) snprintf(c_de, sizeof(c_de), "%d", r->dead_ends);
             else strcpy(c_de, "-");
         }
@@ -1885,12 +1932,12 @@ static void paint_view_experiments(HDC hdc, int W, int H) {
                        (!r->is_special && r->generated && r->tree_ok) ? T->accent_emerald : T->text_secondary);
         draw_text_utf8(hdc, c_de,     (RECT){ col_x[4] + 6, ty, col_x[5] - 4, ty + 26 }, DT_LEFT | DT_VCENTER | DT_SINGLELINE, G.font_mono, T->text_primary);
 
-        for (int k = 0; k < 5; ++k) {
+        for (int k = 0; k < 3; ++k) {
             char sc[32];
             COLORREF scol = T->text_primary;
-            if (!r->generated || r->len[k] == -2) { strcpy(sc, "待实现"); scol = T->accent_amber; }
+            if (!r->generated || r->len[k] == -2) { strcpy(sc, "-"); scol = T->text_muted; }
             else if (r->len[k] == -1) { snprintf(sc, sizeof(sc), "无路(%d)", r->exp[k]); scol = T->accent_rose; }
-            else if (k == 4) { snprintf(sc, sizeof(sc), "%d", r->len[k]); scol = T->accent_violet; }
+            else if (k == 2) { snprintf(sc, sizeof(sc), "%d", r->len[k]); scol = T->accent_violet; }
             else { snprintf(sc, sizeof(sc), "%d / %d", r->len[k], r->exp[k]); }
 
             int cx1 = col_x[5 + k] + 4;
@@ -1900,37 +1947,103 @@ static void paint_view_experiments(HDC hdc, int W, int H) {
 
         if (r->generated && r->file[0] != '\0') {
             draw_ui_button(hdc, CMD_EXP_LOAD_ROW_BASE + i,
-                           (RECT){ col_x[10] + 2, ty + 2, trx - 4, ty + 24 },
+                           (RECT){ col_x[8] + 2, ty + 2, trx - 4, ty + 24 },
                            "载入", BTN_STYLE_CARD_GHOST, false, true);
         }
         ty += 27;
     }
 }
 
+/* 将行内 Markdown 与常见 LaTeX 数学记号清理为原生 GDI 易读 Unicode 文本 */
+static void format_md_clean_line(const char *src, char *dst, size_t cap) {
+    if (!dst || cap == 0) return;
+    if (!src) { dst[0] = '\0'; return; }
+
+    static const struct { const char *tex; const char *uni; } tex_map[] = {
+        { "\\varepsilon", "ε" },
+        { "\\approx",     "≈" },
+        { "\\alpha",      "α" },
+        { "\\gamma",      "γ" },
+        { "\\times",      "×" },
+        { "\\dots",       "…" },
+        { "\\sim",        "~" },
+        { "\\to",         "→" },
+        { "\\in",         "∈" },
+        { "\\le",         "≤" },
+        { "\\ge",         "≥" },
+        { "\\pm",         "±" }
+    };
+
+    size_t oi = 0;
+    const char *p = src;
+    while (*p && oi + 5 < cap) {
+        if (p[0] == '*' && p[1] == '*') {
+            p += 2;
+            continue;
+        }
+        if (*p == '`' || *p == '$') {
+            p++;
+            continue;
+        }
+        if (strncmp(p, "\\text{", 6) == 0) {
+            p += 6;
+            while (*p && *p != '}' && oi + 2 < cap) dst[oi++] = *p++;
+            if (*p == '}') p++;
+            continue;
+        }
+        if (*p == '\\') {
+            bool matched = false;
+            for (size_t k = 0; k < sizeof(tex_map) / sizeof(tex_map[0]); ++k) {
+                size_t tl = strlen(tex_map[k].tex);
+                if (strncmp(p, tex_map[k].tex, tl) == 0) {
+                    size_t ul = strlen(tex_map[k].uni);
+                    if (oi + ul < cap) {
+                        memcpy(dst + oi, tex_map[k].uni, ul);
+                        oi += ul;
+                    }
+                    p += tl;
+                    matched = true;
+                    break;
+                }
+            }
+            if (matched) continue;
+        }
+        dst[oi++] = *p++;
+    }
+    dst[oi] = '\0';
+}
+
 /* 视图 4：总实验报告展示中心（原生 Markdown 章节导航 + 表格/代码块排版 + 滚轮浏览） */
 static void paint_view_report(HDC hdc, int W, int H) {
     const ThemePalette *T = theme();
-    int pad = 22;
-    int side_w = 270;
+    int pad = 24;
+    int side_w = 264;
 
     /* 左侧章节大纲栏 */
-    RECT side = { pad, 76, pad + side_w, H - 16 };
-    draw_round_box(hdc, side, 14, T->bg_card, T->border_subtle, 1);
+    RECT side = { pad, 74, pad + side_w, H - 16 };
+    draw_round_box(hdc, side, 13, T->bg_card, T->border_subtle, 1);
 
     int sx = side.left + 14, srx = side.right - 14, sy = side.top + 14;
-    draw_text_utf8(hdc, "📑 实验报告章节导航", (RECT){ sx, sy, srx, sy + 24 },
+    draw_text_utf8(hdc, "实验报告章节导航", (RECT){ sx, sy, srx, sy + 24 },
                    DT_LEFT | DT_VCENTER | DT_SINGLELINE, G.font_h3, T->text_primary);
+    sy += 28;
+
+    RECT src_pill = { sx, sy, srx, sy + 24 };
+    draw_round_box(hdc, src_pill, 6, T->bg_card_alt, T->border_subtle, 1);
+    draw_text_utf8(hdc, G.report_source[0] ? G.report_source : "报告就绪",
+                   (RECT){ sx + 8, sy, srx - 8, sy + 24 },
+                   DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS, G.font_small, T->accent_emerald);
     sy += 30;
 
     draw_ui_button(hdc, CMD_REP_RELOAD, (RECT){ sx, sy, srx, sy + 30 },
-                   "↻ 重新加载报告与数据表", BTN_STYLE_PRIMARY, false, true);
+                   "↻ 重新加载最新报告", BTN_STYLE_PRIMARY, false, true);
     sy += 38;
 
     /* 右侧报告正文阅读画卷（先计算排版高度并提取章节目录） */
-    RECT paper = { side.right + 16, 76, W - pad, H - 16 };
-    draw_round_box(hdc, paper, 14, T->bg_card, T->border_subtle, 1);
+    RECT paper = { side.right + 16, 74, W - pad, H - 16 };
+    draw_round_box(hdc, paper, 13, T->bg_card, T->border_subtle, 1);
 
-    RECT clip_rc = { paper.left + 24, paper.top + 16, paper.right - 26, paper.bottom - 16 };
+    RECT clip_rc = { paper.left + 26, paper.top + 18, paper.right - 26, paper.bottom - 18 };
     G.report_view_rc = paper;
 
     HRGN hrgn = CreateRectRgn(clip_rc.left, clip_rc.top, clip_rc.right, clip_rc.bottom);
@@ -1943,6 +2056,8 @@ static void paint_view_report(HDC hdc, int W, int H) {
     if (G.report_raw) {
         const char *p = G.report_raw;
         bool in_code = false;
+        bool in_table = false;
+        int table_row_idx = 0;
 
         while (*p) {
             const char *eol = strchr(p, '\n');
@@ -1957,54 +2072,76 @@ static void paint_view_report(HDC hdc, int W, int H) {
             const char *trim = line;
             while (*trim == ' ' || *trim == '\t') trim++;
 
+            if (trim[0] != '|') {
+                in_table = false;
+                table_row_idx = 0;
+            }
+
             if (strncmp(trim, "```", 3) == 0) {
                 in_code = !in_code;
-                doc_y += 6;
-            } else if (in_code) {
-                if (doc_y + 22 >= clip_rc.top && doc_y <= clip_rc.bottom) {
-                    RECT cb = { clip_rc.left + 8, doc_y, clip_rc.right - 8, doc_y + 21 };
-                    fill_solid(hdc, cb, T->bg_input);
-                    draw_text_utf8(hdc, line, (RECT){ cb.left + 10, doc_y, cb.right - 6, doc_y + 21 },
-                                   DT_LEFT | DT_VCENTER | DT_SINGLELINE, G.font_mono, T->accent_cyan);
-                }
-                doc_y += 21;
-            } else if (strncmp(trim, "# ", 2) == 0) {
                 doc_y += 8;
-                if (doc_y + 38 >= clip_rc.top && doc_y <= clip_rc.bottom) {
-                    draw_text_utf8(hdc, trim + 2, (RECT){ clip_rc.left, doc_y, clip_rc.right, doc_y + 34 },
-                                   DT_LEFT | DT_VCENTER | DT_SINGLELINE, G.font_hero, T->text_primary);
-                    fill_solid(hdc, (RECT){ clip_rc.left, doc_y + 36, clip_rc.right, doc_y + 37 }, T->border_subtle);
+            } else if (in_code) {
+                if (doc_y + 28 >= clip_rc.top && doc_y <= clip_rc.bottom) {
+                    RECT cb = { clip_rc.left + 8, doc_y, clip_rc.right - 8, doc_y + 26 };
+                    fill_solid(hdc, cb, T->bg_input);
+                    draw_text_utf8(hdc, line, (RECT){ cb.left + 12, doc_y, cb.right - 8, doc_y + 26 },
+                                   DT_LEFT | DT_VCENTER | DT_SINGLELINE, G.font_rep_mono, T->accent_cyan);
                 }
-                doc_y += 46;
+                doc_y += 26;
+            } else if (strncmp(trim, "# ", 2) == 0) {
+                char clean[512];
+                format_md_clean_line(trim + 2, clean, sizeof(clean));
+                doc_y += 10;
+                if (doc_y + 48 >= clip_rc.top && doc_y <= clip_rc.bottom) {
+                    draw_text_utf8(hdc, clean, (RECT){ clip_rc.left, doc_y, clip_rc.right, doc_y + 44 },
+                                   DT_LEFT | DT_VCENTER | DT_SINGLELINE, G.font_rep_h1, T->text_primary);
+                    fill_solid(hdc, (RECT){ clip_rc.left, doc_y + 46, clip_rc.right, doc_y + 47 }, T->border_subtle);
+                }
+                doc_y += 58;
             } else if (strncmp(trim, "## ", 3) == 0) {
-                doc_y += 14;
+                char clean[512];
+                format_md_clean_line(trim + 3, clean, sizeof(clean));
+                doc_y += 18;
                 if (G.toc_count < 20) {
-                    snprintf(G.toc_titles[G.toc_count], sizeof(G.toc_titles[0]), "%s", trim + 3);
+                    snprintf(G.toc_titles[G.toc_count], sizeof(G.toc_titles[0]), "%.127s", clean);
                     G.toc_y_offsets[G.toc_count] = (doc_y + G.report_scroll_y) - clip_rc.top;
                     G.toc_count++;
                 }
-                if (doc_y + 30 >= clip_rc.top && doc_y <= clip_rc.bottom) {
-                    draw_text_utf8(hdc, trim + 3, (RECT){ clip_rc.left, doc_y, clip_rc.right, doc_y + 28 },
-                                   DT_LEFT | DT_VCENTER | DT_SINGLELINE, G.font_h2, T->accent_cyan);
+                if (doc_y + 40 >= clip_rc.top && doc_y <= clip_rc.bottom) {
+                    draw_text_utf8(hdc, clean, (RECT){ clip_rc.left, doc_y, clip_rc.right, doc_y + 36 },
+                                   DT_LEFT | DT_VCENTER | DT_SINGLELINE, G.font_rep_h2, T->accent_cyan);
                 }
-                doc_y += 34;
+                doc_y += 44;
             } else if (strncmp(trim, "### ", 4) == 0) {
-                doc_y += 8;
-                if (doc_y + 26 >= clip_rc.top && doc_y <= clip_rc.bottom) {
-                    draw_text_utf8(hdc, trim + 4, (RECT){ clip_rc.left, doc_y, clip_rc.right, doc_y + 24 },
-                                   DT_LEFT | DT_VCENTER | DT_SINGLELINE, G.font_h3, T->text_primary);
+                char clean[512];
+                format_md_clean_line(trim + 4, clean, sizeof(clean));
+                doc_y += 12;
+                if (doc_y + 34 >= clip_rc.top && doc_y <= clip_rc.bottom) {
+                    draw_text_utf8(hdc, clean, (RECT){ clip_rc.left, doc_y, clip_rc.right, doc_y + 32 },
+                                   DT_LEFT | DT_VCENTER | DT_SINGLELINE, G.font_rep_h3, T->text_primary);
                 }
-                doc_y += 28;
+                doc_y += 38;
+            } else if (strncmp(trim, "#### ", 5) == 0) {
+                char clean[512];
+                format_md_clean_line(trim + 5, clean, sizeof(clean));
+                doc_y += 8;
+                if (doc_y + 30 >= clip_rc.top && doc_y <= clip_rc.bottom) {
+                    draw_text_utf8(hdc, clean, (RECT){ clip_rc.left, doc_y, clip_rc.right, doc_y + 28 },
+                                   DT_LEFT | DT_VCENTER | DT_SINGLELINE, G.font_rep_bold, T->accent_indigo);
+                }
+                doc_y += 32;
             } else if (strncmp(trim, "---", 3) == 0) {
                 if (doc_y >= clip_rc.top && doc_y <= clip_rc.bottom) {
-                    fill_solid(hdc, (RECT){ clip_rc.left, doc_y + 6, clip_rc.right, doc_y + 7 }, T->border_subtle);
+                    fill_solid(hdc, (RECT){ clip_rc.left, doc_y + 8, clip_rc.right, doc_y + 9 }, T->border_subtle);
                 }
-                doc_y += 16;
+                doc_y += 20;
             } else if (trim[0] == '|') {
-                /* Markdown 表格行美观分栏绘制 */
+                /* Markdown 表格行美观分栏绘制（表头行与数据行区分样式） */
                 bool is_sep = (strstr(trim, "---") != NULL);
                 if (!is_sep) {
-                    if (doc_y + 28 >= clip_rc.top && doc_y <= clip_rc.bottom) {
+                    bool is_header = !in_table;
+                    in_table = true;
+                    if (doc_y + 36 >= clip_rc.top && doc_y <= clip_rc.bottom) {
                         char cells[12][160];
                         int ncell = 0;
                         const char *cp = trim + 1;
@@ -2014,51 +2151,62 @@ static void paint_view_report(HDC hdc, int W, int H) {
                             size_t clen = (size_t)(bar - cp);
                             while (clen > 0 && (cp[0] == ' ')) { cp++; clen--; }
                             while (clen > 0 && (cp[clen - 1] == ' ')) clen--;
-                            if (clen >= 159) clen = 158;
-                            memcpy(cells[ncell], cp, clen);
-                            cells[ncell][clen] = '\0';
+                            char raw_c[160];
+                            if (clen >= sizeof(raw_c)) clen = sizeof(raw_c) - 1;
+                            memcpy(raw_c, cp, clen);
+                            raw_c[clen] = '\0';
+                            format_md_clean_line(raw_c, cells[ncell], sizeof(cells[ncell]));
                             ncell++;
                             cp = bar + 1;
                         }
                         if (ncell > 0) {
                             int cw = doc_w / ncell;
+                            COLORREF row_bg = is_header
+                                ? blend_rgb(T->bg_card_alt, T->accent_indigo, 0.16)
+                                : ((table_row_idx % 2 == 1) ? T->bg_card_alt : T->bg_card);
+                            HFONT row_font = is_header ? G.font_rep_tbl_hdr : G.font_rep_table;
                             for (int k = 0; k < ncell; ++k) {
-                                RECT crc = { clip_rc.left + k * cw, doc_y, clip_rc.left + (k + 1) * cw, doc_y + 27 };
-                                draw_round_box(hdc, crc, 0, T->bg_card_alt, T->border_subtle, 1);
+                                RECT crc = { clip_rc.left + k * cw, doc_y, clip_rc.left + (k + 1) * cw, doc_y + 34 };
+                                draw_round_box(hdc, crc, 0, row_bg, T->border_subtle, 1);
                                 draw_text_utf8(hdc, cells[k],
-                                               (RECT){ crc.left + 6, doc_y + 2, crc.right - 4, doc_y + 25 },
+                                               (RECT){ crc.left + 8, doc_y + 2, crc.right - 6, doc_y + 32 },
                                                DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS,
-                                               G.font_small, T->text_primary);
+                                               row_font, T->text_primary);
                             }
                         }
                     }
-                    doc_y += 27;
+                    table_row_idx++;
+                    doc_y += 34;
                 }
             } else if (trim[0] == '>') {
                 const char *qt = trim + 1;
                 if (*qt == ' ') qt++;
-                RECT mrc = { clip_rc.left + 16, 0, clip_rc.right - 12, 500 };
-                int th = draw_text_utf8(hdc, qt, mrc, DT_LEFT | DT_WORDBREAK | DT_CALCRECT, G.font_body, T->text_secondary);
-                if (th < 22) th = 22;
-                if (doc_y + th + 12 >= clip_rc.top && doc_y <= clip_rc.bottom) {
-                    fill_solid(hdc, (RECT){ clip_rc.left, doc_y, clip_rc.right, doc_y + th + 10 }, T->bg_card_alt);
-                    fill_solid(hdc, (RECT){ clip_rc.left, doc_y, clip_rc.left + 4, doc_y + th + 10 }, T->accent_indigo);
-                    draw_text_utf8(hdc, qt, (RECT){ clip_rc.left + 14, doc_y + 5, clip_rc.right - 10, doc_y + th + 8 },
-                                   DT_LEFT | DT_WORDBREAK, G.font_body, T->text_secondary);
+                char clean[1024];
+                format_md_clean_line(qt, clean, sizeof(clean));
+                RECT mrc = { clip_rc.left + 18, 0, clip_rc.right - 14, 1200 };
+                int th = draw_text_utf8(hdc, clean, mrc, DT_LEFT | DT_WORDBREAK | DT_CALCRECT, G.font_rep_body, T->text_secondary);
+                if (th < 28) th = 28;
+                if (doc_y + th + 16 >= clip_rc.top && doc_y <= clip_rc.bottom) {
+                    fill_solid(hdc, (RECT){ clip_rc.left, doc_y, clip_rc.right, doc_y + th + 14 }, T->bg_card_alt);
+                    fill_solid(hdc, (RECT){ clip_rc.left, doc_y, clip_rc.left + 4, doc_y + th + 14 }, T->accent_indigo);
+                    draw_text_utf8(hdc, clean, (RECT){ clip_rc.left + 16, doc_y + 7, clip_rc.right - 12, doc_y + th + 10 },
+                                   DT_LEFT | DT_WORDBREAK, G.font_rep_body, T->text_secondary);
                 }
-                doc_y += th + 16;
+                doc_y += th + 22;
             } else if (trim[0] == '\0') {
-                doc_y += 8;
+                doc_y += 10;
             } else {
-                RECT mrc = { clip_rc.left, 0, clip_rc.right, 500 };
-                int th = draw_text_utf8(hdc, trim, mrc, DT_LEFT | DT_WORDBREAK | DT_CALCRECT, G.font_body, T->text_primary);
-                if (th < 22) th = 22;
+                char clean[1024];
+                format_md_clean_line(trim, clean, sizeof(clean));
+                RECT mrc = { clip_rc.left, 0, clip_rc.right, 1200 };
+                int th = draw_text_utf8(hdc, clean, mrc, DT_LEFT | DT_WORDBREAK | DT_CALCRECT, G.font_rep_body, T->text_primary);
+                if (th < 28) th = 28;
                 if (doc_y + th >= clip_rc.top && doc_y <= clip_rc.bottom) {
                     COLORREF pcol = strstr(trim, "##YOUR WRITING HERE##") ? T->accent_amber : T->text_primary;
-                    draw_text_utf8(hdc, trim, (RECT){ clip_rc.left, doc_y, clip_rc.right, doc_y + th },
-                                   DT_LEFT | DT_WORDBREAK, G.font_body, pcol);
+                    draw_text_utf8(hdc, clean, (RECT){ clip_rc.left, doc_y, clip_rc.right, doc_y + th },
+                                   DT_LEFT | DT_WORDBREAK, G.font_rep_body, pcol);
                 }
-                doc_y += th + 5;
+                doc_y += th + 10;
             }
 
             if (!eol) break;
@@ -2082,14 +2230,14 @@ static void paint_view_report(HDC hdc, int W, int H) {
     }
 
     /* 绘制左侧提取到的目录跳转按钮 */
-    for (int i = 0; i < G.toc_count && sy + 30 <= side.bottom - 44; ++i) {
-        RECT trc = { sx, sy, srx, sy + 27 };
+    for (int i = 0; i < G.toc_count && sy + 34 <= side.bottom - 44; ++i) {
+        RECT trc = { sx, sy, srx, sy + 31 };
         draw_ui_button(hdc, CMD_REP_TOC_BASE + i, trc, G.toc_titles[i], BTN_STYLE_CARD_GHOST, false, true);
-        sy += 31;
+        sy += 35;
     }
 
     draw_ui_button(hdc, CMD_NAV_HUB, (RECT){ sx, side.bottom - 42, srx, side.bottom - 12 },
-                   "⌂ 返回总控大厅", BTN_STYLE_CARD_GHOST, false, true);
+                   "← 返回总控大厅", BTN_STYLE_CARD_GHOST, false, true);
 }
 
 /* 顶部悬浮 Toast 提示 */
@@ -2123,7 +2271,7 @@ static bool ensure_current_trace_ready(void) {
         return false; /* 异步训练完成后自动触发视图更新 */
     }
 
-    SolveAlgoType c_algos[4] = { SOLVE_ALGO_BFS, SOLVE_ALGO_DFS, SOLVE_ALGO_ASTAR, SOLVE_ALGO_GREEDY };
+    SolveAlgoType c_algos[2] = { SOLVE_ALGO_BFS, SOLVE_ALGO_DFS };
     SolveAlgoType alg = c_algos[(int)G.solver_tab];
     SearchStatus st = run_c_solver(alg, &G.maze, G.trace);
     if (st == SEARCH_NOT_IMPLEMENTED) {
@@ -2278,17 +2426,17 @@ static void dispatch_command(int cmd) {
         return;
     }
 
-    if (cmd >= CMD_JUMP_ALGO_BASE && cmd < CMD_JUMP_ALGO_BASE + 5) {
+    if (cmd >= CMD_JUMP_ALGO_BASE && cmd < CMD_JUMP_ALGO_BASE + 3) {
         select_solver_tab((ArenaSolverTab)(cmd - CMD_JUMP_ALGO_BASE));
         G.view = VIEW_ARENA;
         InvalidateRect(G.hwnd, NULL, FALSE);
         return;
     }
-    if (cmd >= CMD_SELECT_ALGO_BASE && cmd < CMD_SELECT_ALGO_BASE + 5) {
+    if (cmd >= CMD_SELECT_ALGO_BASE && cmd < CMD_SELECT_ALGO_BASE + 3) {
         select_solver_tab((ArenaSolverTab)(cmd - CMD_SELECT_ALGO_BASE));
         return;
     }
-    if (cmd >= CMD_GEN_ALGO_BASE && cmd < CMD_GEN_ALGO_BASE + 3) {
+    if (cmd >= CMD_GEN_ALGO_BASE && cmd < CMD_GEN_ALGO_BASE + 2) {
         G.gen_algo = (GenAlgoType)(cmd - CMD_GEN_ALGO_BASE);
         InvalidateRect(G.hwnd, NULL, FALSE);
         return;
@@ -2354,11 +2502,11 @@ static void dispatch_command(int cmd) {
 
         case CMD_COMPARE_ALL_C: {
             stop_playback_timer();
-            SolveAlgoType ca[4] = { SOLVE_ALGO_BFS, SOLVE_ALGO_DFS, SOLVE_ALGO_ASTAR, SOLVE_ALGO_GREEDY };
+            SolveAlgoType ca[2] = { SOLVE_ALGO_BFS, SOLVE_ALGO_DFS };
             SearchTrace *tmp = (SearchTrace *)calloc(1, sizeof(SearchTrace));
             if (tmp) {
                 int ran = 0;
-                for (int i = 0; i < 4; ++i) {
+                for (int i = 0; i < 2; ++i) {
                     if (run_c_solver(ca[i], &G.maze, tmp) != SEARCH_NOT_IMPLEMENTED) {
                         G.same_maze[i].has_run = true;
                         G.same_maze[i].status = tmp->status;
@@ -2369,8 +2517,8 @@ static void dispatch_command(int cmd) {
                     }
                 }
                 free(tmp);
-                show_toast(ran > 0 ? "已完成当前迷宫上全部已实现 C 算法的同图对比！"
-                                   : "当前 C 寻路算法均待补充 ##YOUR CODE HERE##", ran == 0);
+                show_toast(ran > 0 ? "已完成当前迷宫上 BFS / DFS 的同图对比"
+                                   : "当前 C 寻路算法未就绪", ran == 0);
             }
             break;
         }
@@ -2504,11 +2652,11 @@ static LRESULT CALLBACK StudioWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM
                     show_toast(G.trace->message, true);
                 } else {
                     G.current_step = G.trace->step_count;
-                    G.same_maze[4].has_run = true;
-                    G.same_maze[4].status = G.trace->status;
-                    G.same_maze[4].path_length = G.trace->path_length;
-                    G.same_maze[4].expanded_count = G.trace->expanded_count;
-                    G.same_maze[4].elapsed_us = G.trace->elapsed_us;
+                    G.same_maze[2].has_run = true;
+                    G.same_maze[2].status = G.trace->status;
+                    G.same_maze[2].path_length = G.trace->path_length;
+                    G.same_maze[2].expanded_count = G.trace->expanded_count;
+                    G.same_maze[2].elapsed_us = G.trace->elapsed_us;
                     show_toast(G.trace->message, G.trace->status != SEARCH_FOUND);
                 }
             } else {
@@ -2637,7 +2785,7 @@ static LRESULT CALLBACK StudioWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM
                 if (wParam == VK_SPACE) dispatch_command(CMD_PLAY_PAUSE);
                 else if (wParam == 'N' || wParam == VK_RIGHT) dispatch_command(CMD_STEP_ONCE);
                 else if (wParam == 'R') dispatch_command(CMD_RESET_SEARCH);
-                else if (wParam >= '1' && wParam <= '5') {
+                else if (wParam >= '1' && wParam <= '3') {
                     select_solver_tab((ArenaSolverTab)(wParam - '1'));
                 }
             } else if (G.view == VIEW_REPORT) {
@@ -2752,8 +2900,16 @@ int launch_native_studio_gui(const char *project_root) {
     G.font_body  = make_ui_font(13, FW_NORMAL,    L"Microsoft YaHei UI");
     G.font_bold  = make_ui_font(13, FW_SEMIBOLD,  L"Microsoft YaHei UI");
     G.font_small = make_ui_font(12, FW_NORMAL,    L"Microsoft YaHei UI");
-    G.font_mono  = make_ui_font(13, FW_NORMAL,    L"Consolas");
-    G.font_kpi   = make_ui_font(19, FW_BOLD,      L"Consolas");
+    G.font_mono        = make_ui_font(13, FW_NORMAL,    L"Consolas");
+    G.font_kpi         = make_ui_font(19, FW_BOLD,      L"Consolas");
+    G.font_rep_h1      = make_ui_font(30, FW_EXTRABOLD, L"Microsoft YaHei UI");
+    G.font_rep_h2      = make_ui_font(24, FW_BOLD,      L"Microsoft YaHei UI");
+    G.font_rep_h3      = make_ui_font(20, FW_BOLD,      L"Microsoft YaHei UI");
+    G.font_rep_body    = make_ui_font(18, FW_NORMAL,    L"Microsoft YaHei UI");
+    G.font_rep_bold    = make_ui_font(18, FW_SEMIBOLD,  L"Microsoft YaHei UI");
+    G.font_rep_table   = make_ui_font(16, FW_NORMAL,    L"Microsoft YaHei UI");
+    G.font_rep_tbl_hdr = make_ui_font(16, FW_BOLD,      L"Microsoft YaHei UI");
+    G.font_rep_mono    = make_ui_font(16, FW_NORMAL,    L"Consolas");
 
     HINSTANCE hInst = GetModuleHandleW(NULL);
     const wchar_t *CLS_NAME = L"MazeLabNativeStudioWnd";
@@ -2810,6 +2966,14 @@ int launch_native_studio_gui(const char *project_root) {
     DeleteObject(G.font_small);
     DeleteObject(G.font_mono);
     DeleteObject(G.font_kpi);
+    DeleteObject(G.font_rep_h1);
+    DeleteObject(G.font_rep_h2);
+    DeleteObject(G.font_rep_h3);
+    DeleteObject(G.font_rep_body);
+    DeleteObject(G.font_rep_bold);
+    DeleteObject(G.font_rep_table);
+    DeleteObject(G.font_rep_tbl_hdr);
+    DeleteObject(G.font_rep_mono);
     if (G.report_raw) free(G.report_raw);
     free(G.trace);
     return (int)msg.wParam;

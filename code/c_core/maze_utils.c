@@ -8,9 +8,24 @@
 #ifdef _WIN32
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include <wchar.h>
 #else
 #include <sys/time.h>
 #endif
+
+FILE *maze_fopen_utf8(const char *utf8_path, const char *mode) {
+    if (!utf8_path || !mode) return NULL;
+#ifdef _WIN32
+    wchar_t wpath[1024];
+    wchar_t wmode[16];
+    if (MultiByteToWideChar(CP_UTF8, 0, utf8_path, -1, wpath, 1024) > 0 &&
+        MultiByteToWideChar(CP_UTF8, 0, mode, -1, wmode, 16) > 0) {
+        FILE *fp = _wfopen(wpath, wmode);
+        if (fp) return fp;
+    }
+#endif
+    return fopen(utf8_path, mode);
+}
 
 /* 严格按任务书 2.3 节：上、右、下、左 */
 const int DR[4] = { -1,  0, +1,  0 };
@@ -394,7 +409,7 @@ bool maze_load_file(Maze *maze, const char *filepath, char *err_buf, size_t err_
         write_err(err_buf, err_size, "文件路径为空");
         return false;
     }
-    FILE *fp = fopen(filepath, "rb");
+    FILE *fp = maze_fopen_utf8(filepath, "rb");
     if (!fp) {
         if (err_buf && err_size > 0) {
             snprintf(err_buf, err_size, "无法打开地图文件: %s", filepath);
@@ -436,7 +451,7 @@ bool maze_save_file(const Maze *maze, const char *filepath, char *err_buf, size_
         write_err(err_buf, err_size, "当前没有有效的迷宫可保存");
         return false;
     }
-    FILE *fp = fopen(filepath, "wb");
+    FILE *fp = maze_fopen_utf8(filepath, "wb");
     if (!fp) {
         if (err_buf && err_size > 0) {
             snprintf(err_buf, err_size, "无法写入目标路径: %s", filepath);

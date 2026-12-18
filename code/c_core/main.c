@@ -127,9 +127,9 @@ static int run_selftest(const char *project_root) {
         printf("  [PASS] 确定性 RNG 同种子跨调用 100%% 复现通过\n");
     }
 
-    /* 3. 探测生成器与求解器实现状态（已实现时自动核验任务书硬指标！） */
-    GenAlgoType gens[3] = { GEN_ALGO_BACKTRACKER, GEN_ALGO_PRIM, GEN_ALGO_KRUSKAL_EXT };
-    for (int i = 0; i < 3; ++i) {
+    /* 3. 探测生成器与求解器实现状态（仅核验已启用的核心必做模块） */
+    GenAlgoType gens[2] = { GEN_ALGO_BACKTRACKER, GEN_ALGO_PRIM };
+    for (int i = 0; i < 2; ++i) {
         Maze gm;
         GenStatus gst = run_c_generator(gens[i], &gm, 10, 10, 1, NULL, NULL, 0);
         if (gst == GEN_NOT_IMPLEMENTED) {
@@ -137,7 +137,7 @@ static int run_selftest(const char *project_root) {
         } else if (gst == GEN_OK) {
             MazeTopologyStats ts;
             maze_analyze_topology(&gm, &ts);
-            if (i < 2 && (!ts.all_rooms_connected || !ts.is_acyclic_tree)) {
+            if (!ts.all_rooms_connected || !ts.is_acyclic_tree) {
                 printf("  [FAIL] 基础生成器 %s 未满足连通无环树要求 (connected=%d/%d, E=%d)\n",
                        generator_display_name(gens[i]), ts.connected_rooms, ts.total_rooms, ts.open_passages);
                 failures++;
@@ -149,8 +149,8 @@ static int run_selftest(const char *project_root) {
     }
 
     SearchTrace *tr = (SearchTrace *)calloc(1, sizeof(SearchTrace));
-    SolveAlgoType sols[4] = { SOLVE_ALGO_BFS, SOLVE_ALGO_DFS, SOLVE_ALGO_ASTAR, SOLVE_ALGO_GREEDY };
-    for (int i = 0; i < 4; ++i) {
+    SolveAlgoType sols[2] = { SOLVE_ALGO_BFS, SOLVE_ALGO_DFS };
+    for (int i = 0; i < 2; ++i) {
         SearchStatus sst = run_c_solver(sols[i], &loop_m, tr);
         if (sst == SEARCH_NOT_IMPLEMENTED) {
             printf("  [TODO] 求解器 %-28s -> 待补充 (##YOUR CODE HERE##)\n", solver_display_name(sols[i]));
@@ -175,6 +175,23 @@ static int run_selftest(const char *project_root) {
         }
     }
     free(tr);
+
+    /* 4. 校验实验总报告 UTF-8 中文路径可直接被试验台读取 */
+    char rep_probe[1024];
+    snprintf(rep_probe, sizeof(rep_probe), "%s/report/实验报告.md", project_root);
+    FILE *rfp = maze_fopen_utf8(rep_probe, "rb");
+    if (!rfp) {
+        snprintf(rep_probe, sizeof(rep_probe), "%s/实验报告.md", project_root);
+        rfp = maze_fopen_utf8(rep_probe, "rb");
+    }
+    if (rfp) {
+        fseek(rfp, 0, SEEK_END);
+        long rsz = ftell(rfp);
+        fclose(rfp);
+        printf("  [PASS] 实验总报告 UTF-8 路径读取成功 (%ld bytes): %s\n", rsz, rep_probe);
+    } else {
+        printf("  [INFO] 未检测到本地实验报告文件（若在无 report/ 仓库中运行，界面将自动回退 datas/experiment_tables.md）\n");
+    }
 
     printf("[SelfTest] 自检结束：%s（失败项 = %d）\n", (failures == 0 ? "框架运行正常" : "存在待修复项"), failures);
     return (failures == 0 ? 0 : 1);
@@ -215,6 +232,10 @@ int main(int argc, char **argv) {
             fprintf(stderr, "{\"ok\":false,\"error\":\"未知生成策略 %s\"}\n", argv[2]);
             return 2;
         }
+        if (algo == GEN_ALGO_KRUSKAL_EXT) {
+            fprintf(stderr, "{\"ok\":false,\"error\":\"该选做生成策略已关闭: %s\"}\n", argv[2]);
+            return 2;
+        }
         int R = atoi(argv[3]);
         int C = atoi(argv[4]);
         uint32_t seed = (uint32_t)strtoul(argv[5], NULL, 10);
@@ -247,6 +268,10 @@ int main(int argc, char **argv) {
         SolveAlgoType algo;
         if (!parse_solver_slug(argv[2], &algo)) {
             fprintf(stderr, "{\"ok\":false,\"error\":\"未知求解算法 %s\"}\n", argv[2]);
+            return 2;
+        }
+        if (algo == SOLVE_ALGO_ASTAR || algo == SOLVE_ALGO_GREEDY) {
+            fprintf(stderr, "{\"ok\":false,\"error\":\"该选做求解算法已关闭: %s\"}\n", argv[2]);
             return 2;
         }
         Maze m;

@@ -2,7 +2,11 @@
 #define MAZE_UTILS_H
 
 #include <stddef.h>
+#include <stdio.h>
 #include "maze_types.h"
+
+/* Windows UTF-8 路径兼容文件打开（解决中文文件名在 ANSI fopen 下失败的问题） */
+FILE *maze_fopen_utf8(const char *utf8_path, const char *mode);
 
 /* ============================================================================
  * 1. 迷宫初始化与房间辅助操作（供迷宫生成算法使用）
